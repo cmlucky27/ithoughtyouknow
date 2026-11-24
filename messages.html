@@ -1,12 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- PUT A TITLE IN HERE -->
+    <title>I Thought You Knew</title>
+    <!-- PUT A DESCRIPTION IN HERE -->
+    <meta name="description" content="describe content of the page here...." />
+    <!-- LINK TO NORMALIZE (FOR CONSISTENCY) -->
+    <link rel="stylesheet" href="styles/normalize.css" />
+    <!-- LINK TO ANY FRAMEWORK STYLES HERE-->
+    
+    <!-- LINK TO YOUR STYLES -->
+    <link rel="stylesheet" href="styles/styles.css" />
+    <!-- LINK TO EXTERNAL JS LIBRARIES HERE -->
+    <!-- LINK TO YOUR JS HERE. NOTE THE DEFER ATTRIBUTE. -->
+    <script src="scripts/scripts.js" defer></script>
+  </head>
+
 <body>
   <main class="stage">
     <div class="phone">
       <div class="phone-screen">
 
-        <!-- 消息列表：这个页面的默认屏幕 -->
-        <section class="screen start" id="list">
-          <p>Messages</p>
-          <a href="index.html#home">Home</a>
+        <section class="screen app-screen" id="chat-unknown">
+          <header class="app-header">
+            <a class="back-link" href="#list">Messages</a>
+            <h2 class="app-title">Unknown Number</h2>
+          </header>
+          <div class="chat">
+            <p class="chat-date">Today 10:18 AM</p>
+            <p class="bubble">hey. i’m sorry about last night.</p>
+            <p class="bubble">can we talk?</p>
+          </div>
+        </section>
+
+        <section class="screen app-screen" id="chat-pig">
+          <header class="app-header">
+            <a class="back-link" href="#list">Messages</a>
+            <h2 class="app-title">Pig</h2>
+          </header>
+          <div class="chat">
+            <p class="chat-date">Fri, Aug 8, 2025 · 3:47 PM</p>
+            <p class="bubble">what are you drawing?</p>
+            <p class="bubble bubble-me">nothing</p>
+            <p class="bubble">you’ve been working on it all afternoon</p>
+            <p class="bubble bubble-me">it’s a surprise</p>
+            <p class="bubble">for who 👀</p>
+            <p class="bubble bubble-me">stop asking 😭</p>
+          </div>
+        </section>
+
+        <section class="screen app-screen" id="chat-group">
+         <header class="app-header">
+          <a class="back-link" href="#list">Messages</a>
+          <h2 class="app-title">Summer Camp Group</h2>
+          <p class="app-subtitle">Gui, Pig, Hamster, you</p>
+         </header>
+         <div class="chat">
+           <p class="chat-date">Sat, Aug 16, 2025 · 2:20 PM</p>
+           <p class="bubble"><span class="sender">Gui</span>we should get a group photo before everyone leaves</p>
+           <p class="bubble"><span class="sender">Pig</span>yesss</p>
+           <p class="bubble"><span class="sender">Hamster</span>who’s taking it</p>
+           <p class="bubble bubble-me">ask someone?</p>
+           <p class="bubble"><span class="sender">Gui</span>i’ll find someone</p>
+           <p class="bubble"><span class="sender">Pig</span>everyone better look good</p>
+           <p class="bubble"><span class="sender">Hamster</span>no promises</p>
+           <p class="bubble bubble-me">especially you</p>
+           <p class="bubble"><span class="sender">Hamster</span>😭</p>
+         </div>
+       </section>
+         
+       <section class="screen app-screen" id="chat-instructor">
+         <header class="app-header">
+           <a class="back-link" href="#list">Messages</a>
+           <h2 class="app-title">Camp Instructor</h2>
+         </header>
+         <div class="chat">
+           <p class="chat-date">Tue, Jun 18, 2024 · 8:30 AM</p>
+           <p class="bubble">I’ve paired you with Gui for the summer performance.</p>
+           <p class="bubble bubble-me">okay, thanks!</p>
+           <p class="chat-date">Tue, Jun 10, 2025 · 6:14 PM</p>
+           <p class="bubble bubble-me">hi! is it possible for me to perform with Gui again this summer?</p>
+           <p class="bubble">of course! i’ll put you two together.</p>
+         </div>
+       </section>
+
+       <section class="screen app-screen" id="chat-gui">
+         <header class="app-header">
+           <a class="back-link" href="#deleted">Recently Deleted</a>
+           <h2 class="app-title">Gui</h2>
+         </header>
+         <div class="chat">
+          <p class="chat-note">This conversation was deleted on Aug 16, 2025.</p>
+          <p class="chat-date">Tue, Jun 18, 2024 · 9:12 PM</p>
+          <p class="bubble">did you listen to the recording?</p>
+          <p class="bubble bubble-me">yeah. you sound like you’re taking an exam</p>
+          <p class="bubble">and you sound like you’re ignoring the tempo</p>
+          <p class="bubble bubble-me">it’s called having emotions</p>
+          <p class="bubble">it’s called being late</p>
+          <p class="bubble bubble-me">i already hate working with you</p>
+          <p class="bubble">great. rehearsal at 4 tomorrow?</p>
+          <p class="bubble bubble-me">fine</p>
+          <p class="chat-date">Fri, Jul 12, 2024 · 3:41 PM</p>
+          <p class="bubble">court at 4?</p>
+          <p class="bubble bubble-me">i’m terrible at basketball</p>
+          <p class="bubble">come anyway</p>
+          <p class="bubble bubble-me">fine 🙄</p>
+          <p class="chat-date">Fri, Aug 2, 2024 · 11:06 PM</p>
+          <p class="bubble bubble-me">next summer?</p>
+          <p class="bubble">obviously</p>
+          <p class="bubble bubble-me">same song?</p>
+          <p class="bubble">same song</p>
+          <p class="bubble bubble-me">promise?</p>
+          <p class="bubble">promise ❤️</p>
+          <p class="chat-date">Wed, Jan 15, 2025 · 8:02 AM</p>
+          <p class="bubble">check outside your door</p>
+          <p class="bubble bubble-me">YOU ACTUALLY GOT ME ONE???</p>
+          <p class="bubble">happy birthday ❤️</p>
+          <p class="bubble bubble-me">weren’t you scared of them?</p>
+          <p class="bubble">still am 😭</p>
+          <p class="bubble bubble-me">how did you even keep it at your house</p>
+          <p class="bubble">four very long days</p>
+
+          <p class="chat-date">Sun, Jul 20, 2025 · 4:15 PM</p>
+          <p class="bubble">court at 5?</p>
+          <p class="bubble bubble-me">nah</p>
+          <p class="bubble">okay. see you at rehearsal?</p>
+          <p class="bubble bubble-me">yeah</p>
+
+          <p class="chat-date">Sat, Aug 16, 2025 · 5:52 PM</p>
+          <p class="bubble bubble-me">you’re waiting for me after the show right?</p>
+          <p class="bubble">yeah ofc</p>
+          <p class="bubble bubble-me">pig needs my help first. won’t take long</p>
+          <p class="bubble">okay</p>
+          <p class="bubble bubble-me">promise?</p>
+          <p class="bubble">promise ❤️</p>
+        </div>
+      </section>
+
+      <section class="screen app-screen" id="deleted">
+        <header class="app-header">
+          <a class="back-link" href="#list">Messages</a>
+          <h2 class="app-title">Recently Deleted</h2>
+          <p class="app-subtitle">Conversations are kept for 30 days.</p>
+        </header>
+        <ul class="thread-list">
+          <li>
+            <a class="thread" href="#chat-gui">
+              <span class="avatar avatar-gui">G</span>
+              <span class="thread-text">
+                <span class="thread-top"><strong>Gui</strong><span>Aug 16</span></span>
+                <span class="thread-preview">promise ❤️</span>
+              </span>
+            </a>
+         </li>
+        </ul>
+    </section>
+
+        <section class="screen start app-screen" id="list">
+          <header class="app-header">
+            <a class="back-link" href="index.html#home">Home</a>
+            <h1 class="app-title">Messages</h1>
+          </header>
+
+          <ul class="thread-list">
+            <li>
+              <a class="thread" href="#chat-unknown">
+                <span class="avatar avatar-unknown">?</span>
+                <span class="thread-text">
+                  <span class="thread-top"><strong>Unknown Number</strong><span>10:18 AM</span></span>
+                  <span class="thread-preview">can we talk?</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="thread" href="#chat-group">
+                <span class="avatar avatar-group">SC</span>
+                <span class="thread-text">
+                  <span class="thread-top"><strong>Summer Camp Group</strong><span>Yesterday</span></span>
+                  <span class="thread-preview">😭</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="thread" href="#chat-pig">
+                <span class="avatar avatar-pig">P</span>
+                <span class="thread-text">
+                  <span class="thread-top"><strong>Pig</strong><span>Aug 8</span></span>
+                  <span class="thread-preview">stop asking 😭</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="thread" href="#chat-instructor">
+                <span class="avatar avatar-instructor">CI</span>
+                <span class="thread-text">
+                  <span class="thread-top"><strong>Camp Instructor</strong><span>Jun 10</span></span>
+                  <span class="thread-preview">of course! i’ll put you two together.</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+          <a class="deleted-link" href="#deleted">Recently Deleted</a>
         </section>
 
       </div>
