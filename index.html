@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- PUT A TITLE IN HERE -->
-    <title>This is the demo</title>
+    <title>I Thought You Knew</title>
     <!-- PUT A DESCRIPTION IN HERE -->
     <meta name="description" content="describe content of the page here...." />
     <!-- LINK TO NORMALIZE (FOR CONSISTENCY) -->
@@ -19,8 +19,67 @@
     <script src="scripts/scripts.js" defer></script>
   </head>
   <body>
-    <!-- YOUR HTML GOES HERE -->
+  <main class="stage">
+    <div class="phone">
+      <div class="phone-screen">
+       
+        <section class="screen" id="home">
+         <nav class="home-grid" aria-label="Apps">
+           <a class="app" href="voice-memos.html">
+            <img src="images/icon-memos.webp" alt="" width="60" height="60">
+            <span class="app-name">Voice Memos</span>
+           </a>
+           <a class="app" href="discoveries.html">
+            <img src="images/icon-discoveries.webp" alt="" width="60" height="60">
+            <span class="app-name">Discoveries</span>
+           </a>
+            <a class="app" href="about.html">
+            <img src="images/icon-about.webp" alt="" width="60" height="60">
+            <span class="app-name">About</span>
+           </a>
+           <div class="app">
+            <img src="images/icon-settings.webp" alt="" width="60" height="60">
+            <span class="app-name">Settings</span>
+           </div>
+         </nav>
+         <nav class="dock" aria-label="Dock">
+           <a href="messages.html">
+            <img src="images/icon-messages.webp" alt="Messages" width="60" height="60">
+           </a>
+           <a href="photos.html">
+            <img src="images/icon-photos.webp" alt="Photos" width="60" height="60">
+           </a>
+           <a href="instagram.html">
+            <img src="images/icon-instagram.webp" alt="Instagram" width="60" height="60">
+           </a>
+           <a href="music.html">
+            <img src="images/icon-music.webp" alt="Music" width="60" height="60">
+           </a>
+         </nav>
+       </section>
+       
 
-    <!-- YOUR EXTERNAL PLUG-IN MAY ASK YOU TO PUT A SCRIPT TAG HERE. -->
-  </body>
+        <section class="screen start" id="lock">
+         <div class="lock-clock">
+           <p class="lock-date">Sunday, August 17</p>
+           <p class="lock-time">10:21</p>
+         </div>
+         <article class="notification">
+           <img class="notification-icon" src="images/icon-messages.webp" alt="" width="38" height="38">
+           <div class="notification-text">
+            <p class="notification-top">
+            <strong>Unknown Number</strong>
+            <span>3m ago</span>
+            </p>
+            <p class="notification-message">hey. i’m sorry about last night.</p>
+           </div>
+         </article>
+
+          <a class="unlock-btn" href="#home">Unlock</a>
+       </section>
+
+      </div>
+    </div>
+  </main>
+</body>
 </html>

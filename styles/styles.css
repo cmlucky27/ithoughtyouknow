@@ -3,9 +3,192 @@
 /* ===== NEXT WRITE GLOBAL STYLES, THEN USE MEDIA QUERIES FOR LAYOUT/STYLE ADJUSTMENTS ===== */
 /* ===== STARTER CSS BELOW FOR body AND p IS JUST AN EXAMPLE... YOU MAY DELETE IT ===== */
 
-body {
-    background: magenta;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-p {
-    font-size: 2em;
+
+body {
+  margin: 0;
+  background-color: #FFF6E3;   
+  color: #29364A;             
+  font-family: "Nunito Sans", Arial, sans-serif;
+  
+}
+
+a:focus-visible {
+  outline: 3px solid #F6CB72;
+  outline-offset: 3px;
+}
+
+.stage {
+  display: flex;
+  justify-content: center;   
+  align-items: center;       
+  min-height: 100vh;        
+}
+
+.phone {
+  width: 390px;
+  height: 844px;
+  padding: 12px;             
+  border-radius: 56px;
+  background: linear-gradient(145deg, #dfe6ee, #a9b6c7);
+}
+
+.phone-screen {
+  height: 100%;
+  border-radius: 44px;
+  overflow: hidden;       
+  background-color: #ffffff;
+}
+
+.screen {
+  display: none;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen:target {
+  display: flex;
+}
+
+.start {
+  display: flex;
+}
+
+.screen:target ~ .start {
+  display: none;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+#lock {
+  justify-content: flex-start;
+  padding-top: 72px;
+  background-image: url("../images/wallpaper-lock.webp");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+}
+
+.lock-clock {
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(41, 54, 74, 0.35);
+}
+
+.lock-date {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.lock-time {
+  margin: 0;
+  font-size: 5.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ===== 第 5 步：通知卡片和 Unlock 按钮 ===== */
+
+.notification {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  align-self: stretch;
+  margin: 32px 16px 0;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #29364A;
+}
+
+.notification-icon {
+  border-radius: 10px;
+}
+
+.notification-text {
+  flex-grow: 1;
+}
+
+.notification-top {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.notification-top span {
+  color: #5E6E85;
+  font-size: 0.8125rem;
+}
+
+.notification-message {
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.unlock-btn {
+  margin-top: auto;
+  margin-bottom: 48px;
+  padding: 14px 40px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #29364A;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.unlock-btn:hover,
+.unlock-btn:focus-visible {
+  background-color: #ffffff;
+}
+
+#home {
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 72px 20px 28px;
+  background-image: url("../images/wallpaper-home.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 12px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-shadow: 0 1px 4px rgba(41, 54, 74, 0.5);
+}
+
+.app img,
+.dock img {
+  display: block;
+  border-radius: 14px;
+}
+
+.dock {
+  display: flex;
+  justify-content: space-around;
+  margin-top: auto;
+  padding: 14px 10px;
+  border-radius: 32px;
+  background-color: rgba(255, 255, 255, 0.45);
 }
