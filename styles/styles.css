@@ -427,3 +427,153 @@ a:focus-visible {
 .deleted-link:hover {
   text-decoration: underline;
 }
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.photo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.album-heading {
+  margin: 24px 20px 8px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.album-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background-color: #FFF6E3;
+  color: #29364A;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.album-row:hover {
+  background-color: #FBE3AE;
+}
+
+.album-row span {
+  color: #5E6E85;
+  font-weight: 400;
+}
+
+.photo-view {
+  flex-grow: 1;
+  overflow-y: auto;
+  margin: 0;
+}
+
+.photo-full {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo-info {
+  padding: 16px 20px;
+}
+
+.photo-date {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.photo-meta {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: #5E6E85;
+}
+
+.passcode-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.passcode-hint {
+  margin: 0;
+  color: #5E6E85;
+}
+
+.passcode-label {
+  font-weight: 700;
+}
+
+.passcode {
+  width: 10rem;
+  padding: 12px;
+  border: 2px solid #EADFC8;
+  border-radius: 14px;
+  background-color: #ffffff;
+  color: #29364A;
+  font: inherit;
+  font-size: 1.5rem;
+  letter-spacing: 0.5em;
+  text-align: center;
+}
+
+.passcode:focus-visible {
+  outline: 3px solid #F6CB72;
+  outline-offset: 3px;
+}
+
+.passcode:valid {
+  border-color: #5FAE8C;
+}
+
+.passcode-error,
+.unlock-link {
+  display: none;
+}
+
+.passcode:invalid:not(:placeholder-shown) ~ .passcode-error {
+  display: block;
+}
+
+.passcode:valid ~ .unlock-link {
+  display: block;
+}
+
+.passcode-error {
+  margin: 0;
+  color: #C2564A;
+  font-weight: 700;
+}
+
+.unlock-link {
+  padding: 12px 28px;
+  border-radius: 999px;
+  background-color: #A8DCC5;
+  color: #29364A;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hint-more {
+  color: #5E6E85;
+  font-size: 0.875rem;
+}
+
+.hint-more summary {
+  color: #3F6E9A;
+  font-weight: 700;
+  cursor: pointer;
+}
