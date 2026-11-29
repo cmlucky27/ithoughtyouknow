@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- PUT A TITLE IN HERE -->
+    <title>I Thought You Knew</title>
+    <!-- PUT A DESCRIPTION IN HERE -->
+    <meta name="description" content="describe content of the page here...." />
+    <!-- LINK TO NORMALIZE (FOR CONSISTENCY) -->
+    <link rel="stylesheet" href="styles/normalize.css" />
+    <!-- LINK TO ANY FRAMEWORK STYLES HERE-->
+    
+    <!-- LINK TO YOUR STYLES -->
+    <link rel="stylesheet" href="styles/styles.css" />
+    <!-- LINK TO EXTERNAL JS LIBRARIES HERE -->
+    <!-- LINK TO YOUR JS HERE. NOTE THE DEFER ATTRIBUTE. -->
+    <script src="scripts/scripts.js" defer></script>
+  </head>
+
+  <body>
+  <main class="stage">
+    <div class="phone">
+      <div class="phone-screen">
+
+        <section class="screen app-screen" id="memo-july">
+          <header class="app-header">
+            <a class="back-link" href="#recordings">All Recordings</a>
+            <h2 class="app-title">July 12</h2>
+            <p class="app-subtitle">Jul 12, 2024 · 4:38 PM · 0:35</p>
+          </header>
+          <div class="memo-body">
+            <audio class="memo-audio" controls src="audio/memo-july.mp3">
+              Your browser does not support audio.
+            </audio>
+            <details class="transcript">
+              <summary>View transcript</summary>
+              <ol class="transcript-lines">
+                <li class="cue"><span class="line-time">0:00</span>Basketball bouncing. Distant voices.</li>
+                <li><span class="line-time">0:02</span><strong>Rabbit</strong> Come on, it was just a joke.</li>
+                <li><span class="line-time">0:05</span><strong>Gui</strong> Well, it wasn’t funny.</li>
+                <li><span class="line-time">0:07</span><strong>Rabbit</strong> Dude, he can’t even make a shot.</li>
+                <li><span class="line-time">0:10</span><strong>Gui</strong> So what?</li>
+                <li><span class="line-time">0:12</span><strong>Rabbit</strong> Why are you getting so worked up?</li>
+                <li><span class="line-time">0:15</span><strong>Gui</strong> Because you won’t leave him alone.</li>
+                <li class="cue"><span class="line-time">0:18</span>Brief silence. A basketball bounces in the distance.</li>
+                <li><span class="line-time">0:23</span><strong>Rabbit</strong> Whatever, man.</li>
+                <li><span class="line-time">0:25</span><strong>Gui</strong> Cino, come on, we are leaving.</li>
+                <li><span class="line-time">0:27</span><strong>Cino</strong> What? We don’t have to—</li>
+                <li><span class="line-time">0:30</span><strong>Gui</strong> I don’t wanna play with them anymore.</li>
+                <li class="cue"><span class="line-time">0:32</span>They walk off. Recording ends.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+        <section class="screen app-screen" id="memo-unsent">
+          <header class="app-header">
+            <a class="back-link" href="#recordings">All Recordings</a>
+            <h2 class="app-title">Unsent</h2>
+            <p class="app-subtitle">Aug 16, 2025 · 11:48 PM · 0:47</p>
+          </header>
+          <div class="memo-body">
+            <audio class="memo-audio" controls src="audio/memo-unsent.mp3">
+              Your browser does not support audio.
+            </audio>
+            <details class="transcript">
+              <summary>View transcript</summary>
+              <ol class="transcript-lines">
+                <li class="cue"><span class="line-time">0:00</span>A quiet room. Crickets outside.</li>
+                <li><span class="line-time">0:02</span>I don’t even know why I’m recording this.</li>
+                <li class="cue"><span class="line-time">0:04</span>Pause.</li>
+                <li><span class="line-time">0:05</span>I know he didn’t mean to hurt me.</li>
+                <li><span class="line-time">0:08</span>But he said he’d wait.</li>
+                <li><span class="line-time">0:10</span>And when I saw him leaving, I just…</li>
+                <li class="cue"><span class="line-time">0:13</span>Pause.</li>
+                <li><span class="line-time">0:15</span>I keep thinking about last summer.</li>
+                <li><span class="line-time">0:18</span>How he always seemed to know when something was wrong.</li>
+                <li><span class="line-time">0:22</span>I guess I got used to that.</li>
+                <li><span class="line-time">0:24</span>And maybe I expected him to keep knowing.</li>
+                <li><span class="line-time">0:27</span>Without me having to say anything.</li>
+                <li class="cue"><span class="line-time">0:30</span>Long pause.</li>
+                <li><span class="line-time">0:33</span>I said some things tonight that I shouldn’t have.</li>
+                <li><span class="line-time">0:37</span>I think he did too.</li>
+                <li><span class="line-time">0:39</span>I don’t know.</li>
+                <li class="last-line"><span class="line-time">0:41</span>I thought he’d know. I always thought he’d know.</li>
+                <li class="cue"><span class="line-time">0:44</span>Recording ends.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+        <section class="screen app-screen" id="unsent-lock">
+          <header class="app-header">
+            <a class="back-link" href="#recordings">All Recordings</a>
+            <h2 class="app-title">Unsent</h2>
+          </header>
+          <div class="passcode-box">
+            <p class="passcode-hint">Hint: The day we fought.</p>
+            <label class="passcode-label" for="unsent-code">6-digit passcode</label>
+            <input class="passcode passcode-six" id="unsent-code" type="text" inputmode="numeric" maxlength="6" pattern="081625" placeholder="••••••" autocomplete="off" required>
+            <p class="passcode-error">Not the right code yet.</p>
+            <a class="unlock-link" href="#memo-unsent">Open recording</a>
+            <details class="hint-more">
+              <summary>Need a hint?</summary>
+              <p>“The day we fought” has a date on a hidden photo. Write it as six digits: MMDDYY.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="screen start app-screen" id="recordings">
+          <header class="app-header">
+            <a class="back-link" href="index.html#home">Home</a>
+            <h1 class="app-title">All Recordings</h1>
+            <p class="app-subtitle">2 recordings</p>
+          </header>
+          <ul class="thread-list">
+            <li>
+              <a class="thread" href="#unsent-lock">
+                <span class="thread-text">
+                  <span class="thread-top"><strong>🔒 Unsent</strong><span>0:47</span></span>
+                  <span class="thread-preview">Aug 16, 2025 · 11:48 PM</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="thread" href="#memo-july">
+                <span class="thread-text">
+                  <span class="thread-top"><strong>July 12</strong><span>0:35</span></span>
+                  <span class="thread-preview">Jul 12, 2024 · 4:38 PM</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+  </main>
+</body>
