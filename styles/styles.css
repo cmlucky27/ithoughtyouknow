@@ -690,3 +690,90 @@ a.song:hover {
   border-radius: 50%;
   background-color: #F4B5AD;
 }
+
+.passcode-wide {
+  width: 100%;
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.ig-login-avatar {
+  width: 72px;
+  height: 72px;
+}
+
+.ig-handle {
+  margin: 0;
+  font-weight: 800;
+}
+
+.feed {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.post {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #EADFC8;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+}
+
+.post-header .avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.post-date {
+  display: block;
+  font-size: 0.75rem;
+  color: #5E6E85;
+}
+
+.post-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.post-likes {
+  margin: 10px 16px 0;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.post-caption {
+  margin: 4px 16px 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.post-comments {
+  margin: 6px 16px 0;
+  font-size: 0.875rem;
+}
+
+.post-comments summary {
+  color: #5E6E85;
+  cursor: pointer;
+}
+
+.post-comments p {
+  margin: 4px 0 0;
+}
+
+.feed-end {
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #5E6E85;
+}
