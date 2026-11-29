@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- PUT A TITLE IN HERE -->
+    <title>I Thought You Knew</title>
+    <!-- PUT A DESCRIPTION IN HERE -->
+    <meta name="description" content="describe content of the page here...." />
+    <!-- LINK TO NORMALIZE (FOR CONSISTENCY) -->
+    <link rel="stylesheet" href="styles/normalize.css" />
+    <!-- LINK TO ANY FRAMEWORK STYLES HERE-->
+    
+    <!-- LINK TO YOUR STYLES -->
+    <link rel="stylesheet" href="styles/styles.css" />
+    <!-- LINK TO EXTERNAL JS LIBRARIES HERE -->
+    <!-- LINK TO YOUR JS HERE. NOTE THE DEFER ATTRIBUTE. -->
+    <script src="scripts/scripts.js" defer></script>
+  </head>
+
+  <body>
+  <main class="stage">
+    <div class="phone">
+      <div class="phone-screen"> 
+        <section class="screen app-screen" id="player">
+          <header class="app-header">
+            <a class="back-link" href="#library">Library</a>
+            <h2 class="app-title">Now Playing</h2>
+          </header>
+          <div class="player">
+            <img class="player-cover" src="images/album-cover.webp" alt="Album art for Never Let Me Go" width="540" height="540">
+            <h3 class="player-title">Never Let Me Go</h3>
+            <p class="player-artist">Lana Del Rey</p>
+            <p class="play-count">Times Played: 127</p>
+            <p class="last-played">Last played: Yesterday, 11:52 PM</p>
+
+            
+            <audio class="player-audio" controls src="audio/Lana Del Rey - Never Let Me Go.mp3">
+                 Your browser does not support audio.
+            </audio>
+        </section>
+
+
+        <section class="screen start app-screen" id="library">
+          <header class="app-header">
+            <a class="back-link" href="index.html#home">Home</a>
+            <h1 class="app-title">Library</h1>
+            <p class="app-subtitle">Songs · 6</p>
+          </header>
+
+          <ul class="song-list">
+            <li>
+              <a class="song" href="#player">
+                <img class="song-art" src="images/album-cover.webp" alt="" width="48" height="48">
+                <span class="song-text"><strong>Never Let Me Go</strong><span>Lana Del Rey</span></span>
+              </a>
+            </li>
+            <li>
+              <div class="song song-off">
+                <span class="song-art"></span>
+                <span class="song-text"><strong>The Night We Met</strong><span>Lord Huron</span></span>
+              </div>
+            </li>
+            <li>
+              <div class="song song-off">
+                <span class="song-art"></span>
+                <span class="song-text"><strong>Ribs</strong><span>Lorde</span></span>
+              </div>
+            </li>
+            <li>
+              <div class="song song-off">
+                <span class="song-art"></span>
+                <span class="song-text"><strong>Space Song</strong><span>Beach House</span></span>
+              </div>
+            </li>
+            <li>
+              <div class="song song-off">
+                <span class="song-art"></span>
+                <span class="song-text"><strong>Fade Into You</strong><span>Mazzy Star</span></span>
+              </div>
+            </li>
+            <li>
+              <div class="song song-off">
+                <span class="song-art"></span>
+                <span class="song-text"><strong>Sweater Weather</strong><span>The Neighbourhood</span></span>
+              </div>
+            </li>
+          </ul>
+
+          <p class="music-note">Downloaded songs only. Other songs are unavailable offline.</p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+</body>
