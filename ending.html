@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- PUT A TITLE IN HERE -->
+    <title>The End · I Thought You Knew</title>
+    <!-- PUT A DESCRIPTION IN HERE -->
+    <meta name="description" content="describe content of the page here...." />
+    <!-- LINK TO NORMALIZE (FOR CONSISTENCY) -->
+    <link rel="stylesheet" href="styles/normalize.css" />
+    <!-- LINK TO ANY FRAMEWORK STYLES HERE-->
+    
+    <!-- LINK TO YOUR STYLES -->
+    <link rel="stylesheet" href="styles/styles.css" />
+    <!-- LINK TO EXTERNAL JS LIBRARIES HERE -->
+    <!-- LINK TO YOUR JS HERE. NOTE THE DEFER ATTRIBUTE. -->
+    <script src="scripts/scripts.js" defer></script>
+  </head>
+
+  <body>
+  <main class="stage">
+    <div class="phone">
+      <div class="phone-screen">
+
+        <section class="screen ending-screen" id="the-end">
+          <h2 class="ending-title">The End</h2>
+          <p class="ending-text">Two people can remember the same relationship differently.</p>
+          <p class="ending-text">And both can be telling the truth.</p>
+          <p class="ending-small">I Thought You Knew · Ming (Rita) Chen · CM523</p>
+          <a class="choice-btn" href="index.html#reset">Play again</a>
+        </section>
+
+        <section class="screen ending-screen" id="after-delete">
+          <h2 class="ending-title">Message deleted.</h2>
+          <p class="ending-text">The phone goes quiet.</p>
+          <a class="choice-btn" href="#the-end">Continue</a>
+        </section>
+
+        <section class="screen ending-screen" id="confirm-delete">
+          <h2 class="ending-title">Delete this message?</h2>
+          <p class="ending-text">This message will be deleted from this phone. This can’t be undone.</p>
+          <div class="choice-buttons">
+            <a class="choice-btn" href="#choice">Cancel</a>
+            <a class="choice-btn" href="#after-delete">Delete</a>
+          </div>
+        </section>
+
+        <section class="screen ending-screen" id="after-reply">
+          <h2 class="ending-title">Delivered.</h2>
+          <p class="ending-text">What you said is between you and Gui.</p>
+          <a class="choice-btn" href="#the-end">Continue</a>
+        </section>
+
+        <section class="screen app-screen" id="reply">
+          <header class="app-header">
+            <a class="back-link" href="#choice">Back</a>
+            <h2 class="app-title">Unknown Number</h2>
+          </header>
+          <div class="chat">
+            <p class="chat-date">Today 10:18 AM</p>
+            <p class="bubble">hey. i’m sorry about last night.</p>
+            <p class="bubble">can we talk?</p>
+          </div>
+          <div class="composer">
+            <textarea class="composer-input" id="reply-text" rows="2" placeholder="Text Message" aria-label="Your reply" required></textarea>
+            <a class="send-link" href="#after-reply">Send</a>
+          </div>
+        </section>
+
+        <section class="screen start ending-screen" id="choice">
+          <h1 class="ending-title">One Message.<br>One Choice.</h1>
+          <p class="ending-text">You’ve seen the memories. What happens next is up to you.</p>
+          <div class="ending-card">
+            <small>Messages · 10:18 AM</small>
+            <strong>Unknown Number</strong>
+            <p>hey. i’m sorry about last night.<br>can we talk?</p>
+          </div>
+          <div class="choice-buttons">
+            <a class="choice-btn" href="#reply">Reply</a>
+            <a class="choice-btn" href="#confirm-delete">Delete</a>
+          </div>
+          <p class="ending-small">There is no right answer.</p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+</body>
