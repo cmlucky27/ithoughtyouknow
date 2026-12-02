@@ -22,22 +22,50 @@
   <main class="stage">
     <div class="phone">
       <div class="phone-screen">
-       
+       <div class="status-bar" aria-hidden="true">
+        <span class="status-time">10:21</span>
+        <span class="status-icons">
+         <!-- 信号：4 根柱子 -->
+            <svg width="18" height="12" viewBox="0 0 18 12">
+             <rect x="0" y="8" width="3" height="4" rx="1"/>
+             <rect x="5" y="5" width="3" height="7" rx="1"/>
+             <rect x="10" y="2.5" width="3" height="9.5" rx="1"/>
+             <rect x="15" y="0" width="3" height="12" rx="1"/>
+           </svg>
+          <!-- Wi-Fi：三道弧线 -->
+            <svg width="16" height="12" viewBox="0 0 16 12">
+             <path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/>
+             <path d="M3.5 6.9a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0z"/>
+            <path d="M1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.4 1.4a7.6 7.6 0 0 0-10.8 0z"/>
+           </svg>
+         <!-- 电量 -->
+            <span class="battery"><span class="battery-level"></span></span>
+         </span>
+    </div>
         <section class="screen" id="home">
          <nav class="home-grid" aria-label="Apps">
           <a class="widget widget-progress" href="discoveries.html">
-           <span class="widget-label">Memories Recovered</span>
-           <span class="widget-number">0%</span>
-           <span class="widget-bar"><span class="widget-fill"></span></span>
-           <span class="widget-hint">Start anywhere</span>
-         </a>
+  <svg class="widget-star" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 2C12.8 8 16 11.2 22 12C16 12.8 12.8 16 12 22C11.2 16 8 12.8 2 12C8 11.2 11.2 8 12 2Z" fill="#FBEFC4" stroke="#435640" stroke-width="1.3" stroke-linejoin="round"/>
+  </svg>
+  <span class="widget-label">Memories Recovered</span>
+  <span class="widget-number">0%</span>
+  <span class="widget-bar"><span class="widget-fill"></span></span>
+  <span class="widget-hint">Start anywhere</span>
+</a>
 
-          <div class="widget widget-calendar">
-            <p class="calendar-day">Sunday</p>
-            <p class="calendar-date">17</p>
-            <p class="calendar-event">Last day of camp <small>All day</small></p>
-            <p class="calendar-event">Pack up Cabin 4 <small>11:00 AM</small></p>
-         </div>
+<div class="widget widget-calendar">
+  <svg class="widget-tent" viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="#435640" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 23 L16 6 L28 23 Z" fill="rgba(251, 239, 196, 0.6)"/>
+    <path d="M16 6 L13 23 M16 6 L19.5 23"/>
+    <path d="M16 6 V2 L20 3.4 L16 4.8"/>
+    <path d="M1.5 23.5 C10 22.6 22 22.6 30.5 23.5"/>
+  </svg>
+  <p class="calendar-day">Sunday</p>
+  <p class="calendar-date">17<svg class="date-circle" viewBox="0 0 100 40" aria-hidden="true"><path d="M10 24C6 14 40 5 70 7C92 8 98 20 86 28C70 37 30 37 14 30C4 25 8 16 22 12" fill="none" stroke="#F2D98D" stroke-width="3" stroke-linecap="round"/></svg></p>
+  <p class="calendar-event">Last day of camp <small>All day</small></p>
+  <p class="calendar-event">Pack up Cabin 4 <small>11:00 AM</small></p>
+</div>
          
            <a class="app" href="voice-memos.html">
             <img src="images/icon-memos.webp" alt="" width="60" height="60">
@@ -57,19 +85,23 @@
            </div>
          </nav>
          <nav class="dock" aria-label="Dock">
-           <a href="messages.html">
-            <img src="images/icon-messages.webp" alt="Messages" width="60" height="60">
-           </a>
-           <a href="photos.html">
-            <img src="images/icon-photos.webp" alt="Photos" width="60" height="60">
-           </a>
-           <a href="instagram.html">
-            <img src="images/icon-instagram.webp" alt="Instagram" width="60" height="60">
-           </a>
-           <a href="music.html">
-            <img src="images/icon-music.webp" alt="Music" width="60" height="60">
-           </a>
-         </nav>
+  <a class="app" href="messages.html">
+    <img src="images/icon-messages.webp" alt="" width="60" height="60">
+    <span class="app-name">Messages</span>
+  </a>
+  <a class="app" href="photos.html">
+    <img src="images/icon-photos.webp" alt="" width="60" height="60">
+    <span class="app-name">Photos</span>
+  </a>
+  <a class="app" href="instagram.html">
+    <img src="images/icon-instagram.webp" alt="" width="60" height="60">
+    <span class="app-name">Instagram</span>
+  </a>
+  <a class="app" href="music.html">
+    <img src="images/icon-music.webp" alt="" width="60" height="60">
+    <span class="app-name">Music</span>
+  </a>
+</nav>
        </section>
        
 

@@ -20,10 +20,29 @@
   </head>
 
   <body>
-  <main class="stage">
+  <main class="stage memos-page">
     <div class="phone">
       <div class="phone-screen">
-
+            <div class="status-bar" aria-hidden="true">
+        <span class="status-time">10:21</span>
+        <span class="status-icons">
+         <!-- 信号：4 根柱子 -->
+            <svg width="18" height="12" viewBox="0 0 18 12">
+             <rect x="0" y="8" width="3" height="4" rx="1"/>
+             <rect x="5" y="5" width="3" height="7" rx="1"/>
+             <rect x="10" y="2.5" width="3" height="9.5" rx="1"/>
+             <rect x="15" y="0" width="3" height="12" rx="1"/>
+           </svg>
+          <!-- Wi-Fi：三道弧线 -->
+            <svg width="16" height="12" viewBox="0 0 16 12">
+             <path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/>
+             <path d="M3.5 6.9a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0z"/>
+            <path d="M1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.4 1.4a7.6 7.6 0 0 0-10.8 0z"/>
+           </svg>
+         <!-- 电量 -->
+            <span class="battery"><span class="battery-level"></span></span>
+         </span>
+    </div>
         <section class="screen app-screen" id="memo-july">
           <header class="app-header">
             <a class="back-link" href="#recordings">All Recordings</a>
@@ -110,29 +129,62 @@
         </section>
 
         <section class="screen start app-screen" id="recordings">
+          <svg class="svg-defs" aria-hidden="true">
+  <symbol id="wave" viewBox="0 0 201 32" preserveAspectRatio="none">
+    <path d="M3 13v6M8 11v10M13 8v16M18 10.5v11M23 6v20M28 9v14M33 12v8M38 10v12M43 5v22M48 7v18M53 11v10M58 13v6M63 9v14M68 4v24M73 8v16M78 10v12M83 6v20M88 3v26M93 9v14M98 11.5v9M103 9.5v13M108 6.5v19M113 4v24M118 8.5v15M123 11v10M128 7.5v17M133 5v22M138 10v12M143 12v8M148 9v14M153 6v20M158 8v16M163 10.5v11M168 7v18M173 4v24M178 9.5v13M183 11.5v9M188 8.5v15M193 11v10M198 13v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
           <header class="app-header">
             <a class="back-link" href="index.html#home">Home</a>
             <h1 class="app-title">All Recordings</h1>
             <p class="app-subtitle">2 recordings</p>
           </header>
-          <ul class="thread-list">
-            <li>
-              <a class="thread" href="#unsent-lock">
-                <span class="thread-text">
-                  <span class="thread-top"><strong>🔒 Unsent</strong><span>0:47</span></span>
-                  <span class="thread-preview">Aug 16, 2025 · 11:48 PM</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="thread" href="#memo-july">
-                <span class="thread-text">
-                  <span class="thread-top"><strong>July 12</strong><span>0:35</span></span>
-                  <span class="thread-preview">Jul 12, 2024 · 4:38 PM</span>
-                </span>
-              </a>
-            </li>
-          </ul>
+          <ul class="memo-list">
+  <li>
+    <a class="memo-card memo-locked" href="#unsent-lock">
+      <span class="memo-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="5" y="10.5" width="14" height="10" rx="2.5"/>
+          <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+          <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="memo-info">
+        <strong class="memo-name">Unsent</strong>
+        <span class="memo-date">Aug 16, 2025 · 11:48 PM</span>
+      </span>
+      <span class="memo-length">0:47</span>
+      <svg class="memo-wave" aria-hidden="true"><use href="#wave"/></svg>
+      <span class="memo-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <rect x="5" y="10.5" width="14" height="10" rx="2.5"/>
+          <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+        </svg>
+      </span>
+      <span class="memo-note">Locked recording</span>
+    </a>
+  </li>
+  <li>
+    <a class="memo-card memo-open" href="#memo-july">
+      <span class="memo-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>
+        </svg>
+      </span>
+      <span class="memo-info">
+        <strong class="memo-name">July 12</strong>
+        <span class="memo-date">Jul 12, 2024 · 4:38 PM</span>
+      </span>
+      <span class="memo-length">0:35</span>
+      <svg class="memo-wave" aria-hidden="true"><use href="#wave"/></svg>
+      <span class="memo-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 6.5l9 5.5-9 5.5z" fill="currentColor"/>
+        </svg>
+      </span>
+    </a>
+  </li>
+</ul>
         </section>
 
       </div>

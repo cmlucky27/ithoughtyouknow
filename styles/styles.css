@@ -2,6 +2,7 @@
 /* ===== START BY IMPORTING YOUR FONTS ===== */ 
 /* ===== NEXT WRITE GLOBAL STYLES, THEN USE MEDIA QUERIES FOR LAYOUT/STYLE ADJUSTMENTS ===== */
 /* ===== STARTER CSS BELOW FOR body AND p IS JUST AN EXAMPLE... YOU MAY DELETE IT ===== */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;1,400;1,600&display=swap");
 
 *,
 *::before,
@@ -13,8 +14,8 @@ body {
   margin: 0;
   background-color: #FFF6E3;   
   color: #29364A;             
-  font-family: "Nunito Sans", Arial, sans-serif;
-  
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 0.9375rem; 
 }
 
 a:focus-visible {
@@ -24,20 +25,45 @@ a:focus-visible {
 
 .stage {
   display: flex;
-  justify-content: center;   
-  align-items: center;       
-  min-height: 100vh;        
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  background-image: url("../images/wallpaper-camp.webp");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.stage::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
 .phone {
   width: 390px;
   height: 844px;
-  padding: 12px;             
+  padding: 12px;
   border-radius: 56px;
-  background: linear-gradient(145deg, #dfe6ee, #a9b6c7);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 30px 60px rgba(41, 54, 74, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25);
 }
 
 .phone-screen {
+  position: relative;
   height: 100%;
   border-radius: 44px;
   overflow: hidden;       
@@ -72,6 +98,7 @@ a:focus-visible {
   justify-content: flex-start;
   padding-top: 72px;
   background-image: url("../images/wallpaper-lock.webp");
+  background-attachment: fixed;
   background-size: cover;
   background-position: center;
   color: #ffffff;
@@ -153,9 +180,10 @@ a:focus-visible {
   justify-content: flex-start;
   align-items: stretch;
   padding: 72px 20px 28px;
-  background-image: url("../images/wallpaper-home.webp");
+  background-image: url("../images/wallpaper-camp.webp");
   background-size: cover;
   background-position: center;
+  background-attachment: fixed;
 }
 
 .home-grid {
@@ -176,6 +204,11 @@ a:focus-visible {
   text-decoration: none;
   text-shadow: 0 1px 4px rgba(41, 54, 74, 0.5);
   text-align: center;
+}
+
+.dock .app {
+  color: #29364A;
+  text-shadow: none;
 }
 
 .app img,
@@ -206,22 +239,26 @@ a:focus-visible {
 
 .widget-progress {
   background: linear-gradient(160deg, #FBCBD5, #FEE5A4);
+  text-align: center;
 }
 
 .widget-label {
+  margin-top: 0.75rem;
   font-size: 0.75rem;
   font-weight: 700;
+  text-transform: uppercase
 }
 
 .widget-number {
-  font-size: 2.5rem;
+  margin-top: 1rem;
+  font-size: 2.25rem;
   font-weight: 800;
   line-height: 1.1;
 }
 
 .widget-bar {
   height: 8px;
-  margin-top: auto;
+  margin-top: 1rem;
   border-radius: 4px;
   background-color: rgba(255, 255, 255, 0.7);
   overflow: hidden;
@@ -246,21 +283,21 @@ a:focus-visible {
 }
 
 .calendar-day {
-  margin: 0;
+  margin: auto;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .calendar-date {
-  margin: 0;
+  margin: auto;
   font-size: 2.25rem;
   font-weight: 800;
   line-height: 1;
 }
 
 .calendar-event {
-  margin: 8px 0 0;
+  margin: auto 0 0;
   padding-left: 8px;
   border-left: 3px solid #5FAE8C;
   font-size: 0.75rem;
@@ -281,7 +318,7 @@ a:focus-visible {
 .app-screen {
   justify-content: flex-start;
   align-items: stretch;
-  padding-top: 56px;
+  padding-top: 65px;
   background-color: #FFFDF7;
 }
 
@@ -1041,4 +1078,446 @@ a.song:hover {
 .about-section a {
   color: #3F6E9A;
   font-weight: 700;
+}
+
+.widget-number,
+.calendar-date,
+.lock-time {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.widget-number,
+.calendar-date {
+  font-size: 2.875rem;       /* 46px */
+}
+
+/* Memories Recovered、Sunday */
+.widget-label,
+.calendar-day {
+  font-size: 0.9375rem;      /* 15px */
+  font-weight: 600;
+}
+
+/* Last day of camp */
+.calendar-event {
+  font-size: 0.8125rem;      /* 13px */
+  font-weight: 600;
+}
+
+/* All day / 11:00 AM */
+.calendar-event small {
+  font-size: 0.6875rem;      /* 11px */
+  font-weight: 400;
+}
+
+/* Start anywhere */
+.widget-hint {
+  font-size: 0.8125rem;      /* 13px */
+  font-weight: 500;
+}
+
+/* 八个 App 名字 */
+.app {
+  font-size: 0.75rem;        /* 12px */
+  font-weight: 500;
+}
+
+/* App 页面标题 */
+.app-title {
+  font-size: 1.375rem;       /* 22px */
+  font-weight: 700;
+}
+
+/* 特殊剧情、回忆文字：Fraunces 斜体 400 */
+.last-line,
+.ending-title,
+.game-name,
+.the-end {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.last-line {
+  font-size: 1.125rem;       /* 18px */
+}
+
+.game-name {
+  margin: 6px 0 0;
+  font-size: 1.375rem;
+  color: #3F6E9A;
+}
+
+.the-end {
+  font-size: 3rem;
+}
+
+.game-name {
+  margin: 6px 0 0;
+  font-size: 1.375rem;
+  color: #3F6E9A;
+}
+
+/* 磨砂玻璃小组件（只改主屏） */
+#home .widget {
+  position: relative;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 20px rgba(64, 86, 64, 0.08);
+  color: #435640;
+  text-align: left;
+}
+
+#home .widget-progress {
+  background: rgba(255, 252, 239, 0.6);   /* 奶油白 */
+}
+
+#home .widget-calendar {
+  background: rgba(233, 244, 230, 0.6);   /* 浅薄荷绿 */
+}
+
+#home .widget-label,
+#home .calendar-day {
+  margin: 0;
+  padding-right: 30px;      /* 给右上角的装饰留位置 */
+  text-transform: none;
+  font-weight: 600;
+}
+
+#home .widget-number,
+#home .calendar-date {
+  margin: 4px 0 0;
+  line-height: 1.1;
+}
+
+/* 进度条：奶油色底槽、浅鼠尾草绿填充 */
+#home .widget-bar {
+  background-color: rgba(255, 248, 230, 0.75);
+}
+
+#home .widget-fill {
+  border-radius: 4px;
+  background-color: #A9C2A0;
+}
+
+#home .widget-hint {
+  color: #435640;
+}
+
+/* Start anywhere 后面的小箭头 */
+#home .widget-hint::after {
+  content: "›";
+  margin-left: 4px;
+}
+
+/* 右上角的装饰 */
+.widget-star,
+.widget-tent {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  pointer-events: none;
+}
+
+.widget-star {
+  width: 18px;
+  height: 18px;
+}
+
+.widget-tent {
+  width: 30px;
+  height: 24px;
+}
+
+/* 17 下面的手绘圈 */
+#home .calendar-date {
+  position: relative;
+  align-self: flex-start;
+}
+
+.date-circle {
+  position: absolute;
+  left: -14px;
+  top: 22px;
+  z-index: -1;
+  width: 80px;
+  height: 32px;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+/* 两条日程：鼠尾草绿、奶油黄竖线 */
+#home .calendar-event {
+  border-left-color: #A3BC9A;
+}
+
+#home .calendar-event + .calendar-event {
+  border-left-color: #F2D98D;
+}
+
+#home .calendar-event small {
+  color: #435640;
+  opacity: 0.75;
+}
+
+/* 磨砂玻璃 Dock */
+.dock {
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 8px 24px rgba(41, 54, 74, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.status-bar {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px 0 36px;
+  color: #29364A;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.status-light {
+  color: #ffffff;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-bar svg {
+  display: block;
+  fill: currentColor;
+}
+
+.battery {
+  position: relative;
+  width: 25px;
+  height: 12px;
+  padding: 2px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+}
+
+.battery::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: -4px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background-color: currentColor;
+}
+
+.battery-level {
+  display: block;
+  width: 80%;
+  height: 100%;
+  border-radius: 1.5px;
+  background-color: currentColor;
+}
+
+/* 只改 Voice Memos：<main> 上加了 memos-page */
+.memos-page .app-screen {
+  background-color: #FAF7EE;
+}
+
+.memos-page .app-title {
+  color: #354832;
+}
+
+.memos-page .back-link {
+  color: #5F7A5A;
+}
+
+.memos-page .app-subtitle {
+  color: #6E7A68;
+}
+
+/* 波形的「模板」只是定义，本身不显示 */
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.memo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex-grow: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 16px 20px;
+  list-style: none;
+}
+
+/* 每张卡片：3 行的网格 */
+.memo-card {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  grid-template-areas:
+    "icon info length"
+    "wave wave btn"
+    "note note note";
+  align-items: center;
+  gap: 10px 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(64, 86, 64, 0.06);
+  color: #354832;
+  text-decoration: none;
+}
+
+.memo-locked {
+  background-color: #F8EBCF;   /* 浅奶油黄 */
+}
+
+.memo-open {
+  background-color: #E8EDDE;   /* 浅鼠尾草绿 */
+}
+
+.memo-icon {
+  grid-area: icon;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.memo-locked .memo-icon {
+  color: #9A8150;
+}
+
+.memo-open .memo-icon {
+  color: #5F7A5A;
+}
+
+.memo-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.memo-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.memo-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.memo-date,
+.memo-length {
+  font-size: 0.8125rem;
+  color: #6E7A68;
+}
+
+.memo-length {
+  grid-area: length;
+}
+
+.memo-wave {
+  grid-area: wave;
+  width: 100%;
+  height: 28px;
+}
+
+.memo-locked .memo-wave {
+  color: #B79A5B;
+  opacity: 0.4;                /* 锁着的录音：波形变淡 */
+}
+
+.memo-open .memo-wave {
+  color: #7F9A76;
+}
+
+/* 圆形按钮（只是图标，整张卡片才是链接） */
+.memo-btn {
+  grid-area: btn;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.memo-locked .memo-btn {
+  background-color: #E8D5A6;
+  color: #7A6331;
+}
+
+.memo-open .memo-btn {
+  background-color: #8FA886;
+  color: #ffffff;
+}
+
+.memo-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.memo-note {
+  grid-area: note;
+  font-size: 0.8125rem;
+  color: #9A8150;
+}
+
+@media (max-width: 480px) {
+  .stage::before {
+    display: none;
+  }
+
+  .phone {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .phone-screen {
+    border-radius: 0;
+  }
+
+  .stage,
+  #home,
+  #lock {
+    background-attachment: scroll;
+  }
+
+  .status-bar {
+    display: none;
+  }
+
 }
