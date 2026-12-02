@@ -18,8 +18,9 @@
     <!-- LINK TO YOUR JS HERE. NOTE THE DEFER ATTRIBUTE. -->
     <script src="scripts/scripts.js" defer></script>
   </head>
+  
   <body>
-  <main class="stage">
+ <main class="stage photos-page">
     <div class="phone">
       <div class="phone-screen">
           <div class="status-bar" aria-hidden="true">
@@ -136,8 +137,23 @@
           </div>
 
           <h2 class="album-heading">Albums</h2>
-          <a class="album-row" href="#hidden-lock">🔒 Hidden <span>3</span></a>
-        </section>
+         <a class="album-row" href="#hidden-lock">
+  <span class="album-name">
+    <svg class="album-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5"/>
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+      <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+    </svg>
+    Hidden
+  </span>
+  <span class="album-count">
+    3
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 6l6 6-6 6"/>
+    </svg>
+  </span>
+</a>
+ </section> 
        
         <section class="screen app-screen" id="hidden">
             <header class="app-header">

@@ -60,20 +60,49 @@ function showProgress() {
 
 function showDiscoveries() {
   const names = ["messages", "photos", "instagram", "music", "memos"];
+  let count = 0;                                    // 第 29 步加：数一数找到了几个
 
   names.forEach((name) => {
-    const item = document.querySelector("#item-" + name);   // 例如 "#item-music"
-
+    const item = document.querySelector("#item-" + name);
     if (item === null) {
       return;
     }
-
     if (localStorage.getItem(name) === "found") {
       item.classList.add("done");
       item.querySelector(".discover-status").textContent = "Found";
+      count = count + 1;                            // 第 29 步加
     }
   });
+
+  // 第 29 步加：把数量写进进度卡片（只有 Discoveries 有这一行）
+  const countText = document.querySelector(".discover-count");
+  if (countText !== null) {
+    countText.textContent = count + " of 5 memories recovered";
+  }
 }
+
+function showUnlocked() {
+  const row = document.querySelector(".album-row");
+
+  // 只有 Photos 有这张卡片
+  if (row === null) {
+    return;
+  }
+
+  if (localStorage.getItem("photos") === "found") {
+    row.classList.add("unlocked");
+  }
+}
+
+// 5. 页面打开时先运行一次
+checkMilestone();
+showProgress();
+showDiscoveries();
+showUnlocked();                                     // 第 32 步加
+
+// 6. 之后每次网址的 # 变了（点了页面里的链接），再检查一次
+window.addEventListener("hashchange", checkMilestone);
+window.addEventListener("hashchange", showUnlocked);  // 第 32 步加：从 Hidden 回到 Photos 时马上变绿
 
 checkMilestone();
 showProgress();

@@ -42,67 +42,75 @@
             <span class="battery"><span class="battery-level"></span></span>
          </span>
     </div>
-        <section class="screen" id="home">
-         <nav class="home-grid" aria-label="Apps">
-          <a class="widget widget-progress" href="discoveries.html">
-  <svg class="widget-star" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 2C12.8 8 16 11.2 22 12C16 12.8 12.8 16 12 22C11.2 16 8 12.8 2 12C8 11.2 11.2 8 12 2Z" fill="#FBEFC4" stroke="#435640" stroke-width="1.3" stroke-linejoin="round"/>
-  </svg>
-  <span class="widget-label">Memories Recovered</span>
-  <span class="widget-number">0%</span>
-  <span class="widget-bar"><span class="widget-fill"></span></span>
-  <span class="widget-hint">Start anywhere</span>
-</a>
+                 <!-- 主屏：写在前面 -->
+          <section class="screen" id="home">
 
-<div class="widget widget-calendar">
-  <svg class="widget-tent" viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="#435640" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 23 L16 6 L28 23 Z" fill="rgba(251, 239, 196, 0.6)"/>
-    <path d="M16 6 L13 23 M16 6 L19.5 23"/>
-    <path d="M16 6 V2 L20 3.4 L16 4.8"/>
-    <path d="M1.5 23.5 C10 22.6 22 22.6 30.5 23.5"/>
-  </svg>
-  <p class="calendar-day">Sunday</p>
-  <p class="calendar-date">17<svg class="date-circle" viewBox="0 0 100 40" aria-hidden="true"><path d="M10 24C6 14 40 5 70 7C92 8 98 20 86 28C70 37 30 37 14 30C4 25 8 16 22 12" fill="none" stroke="#F2D98D" stroke-width="3" stroke-linecap="round"/></svg></p>
-  <p class="calendar-event">Last day of camp <small>All day</small></p>
-  <p class="calendar-event">Pack up Cabin 4 <small>11:00 AM</small></p>
-</div>
+            <!-- 网格：每行 4 格。小组件占 2×2，App 占 1 格 -->
+            <nav class="home-grid" aria-label="Apps">
+
+              <a class="widget widget-progress" href="discoveries.html">
+                <svg class="widget-star" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2C12.8 8 16 11.2 22 12C16 12.8 12.8 16 12 22C11.2 16 8 12.8 2 12C8 11.2 11.2 8 12 2Z" fill="#FBEFC4" stroke="#435640" stroke-width="1.3" stroke-linejoin="round"/>
+                </svg>
+                <span class="widget-label">Memories Recovered</span>
+                <span class="widget-number">0%</span>
+                <span class="widget-bar"><span class="widget-fill"></span></span>
+                <span class="widget-hint">Start anywhere</span>
+              </a>
+
+              <div class="widget widget-calendar">
+                <svg class="widget-tent" viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="#435640" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 23 L16 6 L28 23 Z" fill="rgba(251, 239, 196, 0.6)"/>
+                  <path d="M16 6 L13 23 M16 6 L19.5 23"/>
+                  <path d="M16 6 V2 L20 3.4 L16 4.8"/>
+                  <path d="M1.5 23.5 C10 22.6 22 22.6 30.5 23.5"/>
+                </svg>
+                <p class="calendar-day">Sunday</p>
+                <p class="calendar-date">17<svg class="date-circle" viewBox="0 0 100 40" aria-hidden="true"><path d="M10 24C6 14 40 5 70 7C92 8 98 20 86 28C70 37 30 37 14 30C4 25 8 16 22 12" fill="none" stroke="#F2D98D" stroke-width="3" stroke-linecap="round"/></svg></p>
+                <p class="calendar-event">Last day of camp <small>All day</small></p>
+                <p class="calendar-event">Pack up Cabin 4 <small>11:00 AM</small></p>
+              </div>
+
+              <!-- 第一排 -->
+              <a class="app" href="messages.html">
+                <img src="images/icon-messages.webp" alt="" width="60" height="60">
+                <span class="app-name">Messages</span>
+              </a>
+              <a class="app" href="photos.html">
+                <img src="images/icon-photos.webp" alt="" width="60" height="60">
+                <span class="app-name">Photos</span>
+              </a>
+              <a class="app" href="instagram.html">
+                <img src="images/icon-instagram.webp" alt="" width="60" height="60">
+                <span class="app-name">Instagram</span>
+              </a>
+              <a class="app" href="music.html">
+                <img src="images/icon-music.webp" alt="" width="60" height="60">
+                <span class="app-name">Music</span>
+              </a>
+
+              <!-- 第二排 -->
+              <a class="app" href="voice-memos.html">
+                <img src="images/icon-memos.webp" alt="" width="60" height="60">
+                <span class="app-name">Voice Memos</span>
+              </a>
+              <a class="app" href="discoveries.html">
+                <img src="images/icon-discoveries.webp" alt="" width="60" height="60">
+                <span class="app-name">Discoveries</span>
+              </a>
+              <a class="app" href="about.html">
+                <img src="images/icon-about.webp" alt="" width="60" height="60">
+                <span class="app-name">About</span>
+              </a>
+              <div class="app">
+                <img src="images/icon-settings.webp" alt="" width="60" height="60">
+                <span class="app-name">Settings</span>
+              </div>
+
+            </nav>
+
+          </section>   <!-- ← 主屏在这里结束，这一行千万不能删 -->
          
-           <a class="app" href="voice-memos.html">
-            <img src="images/icon-memos.webp" alt="" width="60" height="60">
-            <span class="app-name">Voice Memos</span>
-           </a>
-           <a class="app" href="discoveries.html">
-            <img src="images/icon-discoveries.webp" alt="" width="60" height="60">
-            <span class="app-name">Discoveries</span>
-           </a>
-            <a class="app" href="about.html">
-            <img src="images/icon-about.webp" alt="" width="60" height="60">
-            <span class="app-name">About</span>
-           </a>
-           <div class="app">
-            <img src="images/icon-settings.webp" alt="" width="60" height="60">
-            <span class="app-name">Settings</span>
-           </div>
-         </nav>
-         <nav class="dock" aria-label="Dock">
-  <a class="app" href="messages.html">
-    <img src="images/icon-messages.webp" alt="" width="60" height="60">
-    <span class="app-name">Messages</span>
-  </a>
-  <a class="app" href="photos.html">
-    <img src="images/icon-photos.webp" alt="" width="60" height="60">
-    <span class="app-name">Photos</span>
-  </a>
-  <a class="app" href="instagram.html">
-    <img src="images/icon-instagram.webp" alt="" width="60" height="60">
-    <span class="app-name">Instagram</span>
-  </a>
-  <a class="app" href="music.html">
-    <img src="images/icon-music.webp" alt="" width="60" height="60">
-    <span class="app-name">Music</span>
-  </a>
-</nav>
-       </section>
        
 
         <section class="screen start" id="lock">

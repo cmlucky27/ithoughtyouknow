@@ -2,11 +2,8 @@
 /* ===== START BY IMPORTING YOUR FONTS ===== */ 
 /* ===== NEXT WRITE GLOBAL STYLES, THEN USE MEDIA QUERIES FOR LAYOUT/STYLE ADJUSTMENTS ===== */
 /* ===== STARTER CSS BELOW FOR body AND p IS JUST AN EXAMPLE... YOU MAY DELETE IT ===== */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;1,400;1,600&display=swap");
-
-*,
-*::before,
-*::after {
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,600;1,400;1,600&display=swap");
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
@@ -30,7 +27,7 @@ a:focus-visible {
   min-height: 100vh;
   position: relative;
   isolation: isolate;
-  background-image: url("../images/wallpaper-camp.webp");
+  background-image: url("../images/wallpaper-blur.webp");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -45,8 +42,6 @@ a:focus-visible {
   height: 100%;
   z-index: -1;
   background-color: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
 }
 
 .phone {
@@ -179,7 +174,7 @@ a:focus-visible {
 #home {
   justify-content: flex-start;
   align-items: stretch;
-  padding: 72px 20px 28px;
+  padding: 56px 20px 28px;
   background-image: url("../images/wallpaper-camp.webp");
   background-size: cover;
   background-position: center;
@@ -189,31 +184,30 @@ a:focus-visible {
 .home-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 82px;
-  gap: 20px 12px;
+  grid-template-rows: 84px 84px 92px 76px;
+  gap: 12px;
 }
 
-.app {
+/* 8 个 App：同样大小、DM Sans Medium、深橄榄绿、不换行 */
+#home .app {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  color: #ffffff;
+  gap: 4px;
+  color: #435640;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
-  text-shadow: 0 1px 4px rgba(41, 54, 74, 0.5);
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
   text-align: center;
+  white-space: nowrap;
+  align-self: end;
 }
 
-.dock .app {
-  color: #29364A;
-  text-shadow: none;
-}
-
-.app img,
-.dock img {
+.app img {
   display: block;
+  width: 56px;
+  height: 56px;
   border-radius: 14px;
 }
 
@@ -1265,17 +1259,6 @@ a.song:hover {
   opacity: 0.75;
 }
 
-/* 磨砂玻璃 Dock */
-.dock {
-  padding: 8px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  background-color: rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow:
-    0 8px 24px rgba(41, 54, 74, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
 
 .status-bar {
   position: absolute;
@@ -1336,22 +1319,51 @@ a.song:hover {
   background-color: currentColor;
 }
 
-/* 只改 Voice Memos：<main> 上加了 memos-page */
-.memos-page .app-screen {
+
+.memos-page .app-screen,
+.discover-page .app-screen,
+.messages-page .app-screen,
+.about-page .app-screen,
+.photos-page .app-screen,
+.music-page .app-screen,
+.ig-page .app-screen,
+.ending-page .app-screen{
   background-color: #FAF7EE;
 }
 
-.memos-page .app-title {
+.memos-page .app-title,
+.discover-page .app-title,
+.messages-page .app-title,
+.about-page .app-title,
+.photos-page .app-title,
+.music-page .app-title,
+.ig-page .app-title,
+.ending-page .app-title{
   color: #354832;
 }
 
-.memos-page .back-link {
+.memos-page .back-link,
+.discover-page .back-link,
+.messages-page .back-link,
+.about-page .back-link,
+.photos-page .back-link,
+.music-page .back-link,
+.ig-page .back-link,
+.ending-page .back-link{
   color: #5F7A5A;
 }
 
-.memos-page .app-subtitle {
+.memos-page .app-subtitle,
+.discover-page .app-subtitle,
+.messages-page .app-subtitle,
+.about-page .app-subtitle,
+.photos-page .app-subtitle,
+.music-page .app-subtitle,
+.ig-page .app-subtitle,
+.ending-page .app-subtitle{
   color: #6E7A68;
 }
+
 
 /* 波形的「模板」只是定义，本身不显示 */
 .svg-defs {
@@ -1488,6 +1500,605 @@ a.song:hover {
   grid-area: note;
   font-size: 0.8125rem;
   color: #9A8150;
+}
+
+/* 进度卡片：奶油白 → 浅暖黄，矮一点、左对齐 */
+.discover-body .progress-card {
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #FFFCF2, #F8EBCB);
+  box-shadow: 0 6px 16px rgba(64, 86, 64, 0.06);
+  color: #354832;
+  text-align: left;
+}
+
+.discover-body .widget-label {
+  margin: 0;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.discover-body .widget-number {
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+.discover-body .widget-bar {
+  margin-top: 6px;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.discover-body .widget-fill {
+  border-radius: 4px;
+  background-color: #8FA886;
+}
+
+.discover-count {
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.discover-body .widget-hint {
+  margin-top: 0;
+  color: #5F7A5A;
+}
+
+/* 任务列表：一张张分开的卡片 */
+.discover-body .discover-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.discover-body .discover-item {
+  display: grid;
+  color: #354832;
+  grid-template-columns: 44px 1fr;
+  grid-template-areas:
+    "icon top"
+    "icon task"
+    "foot foot";
+  column-gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background-color: #F8F0DD;        /* 没完成：浅奶油黄 */
+  box-shadow: 0 6px 16px rgba(64, 86, 64, 0.05);
+}
+
+.discover-body .discover-item.done {
+  background-color: #E9EEDF;        /* 完成：浅鼠尾草绿 */
+}
+
+.discover-icon {
+  grid-area: icon;
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.discover-body .discover-top {
+  grid-area: top;
+}
+
+.discover-pct {
+  font-size: 0.8125rem;
+  color: #6E7A68;
+}
+
+.discover-body .discover-task {
+  grid-area: task;
+  margin: 2px 0 0;
+  color: #6E7A68;
+}
+
+/* 最后一行：左边状态，右边 Need a nudge? */
+.discover-foot {
+  grid-area: foot;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* 状态：去掉原来的胶囊，前面加一个小圆圈 */
+.discover-body .discover-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background-color: transparent;
+  color: #9A8150;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.discover-status::before {
+  content: "";
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 14px;
+  height: 14px;
+  border: 1.5px dashed currentColor;
+  border-radius: 50%;
+  font-size: 0.5625rem;
+  font-weight: 700;
+}
+
+/* 完成：绿色、圆圈里打勾 */
+.discover-body .discover-item.done .discover-status {
+  background-color: transparent;
+  color: #5F7A5A;
+}
+
+.discover-item.done .discover-status::before {
+  content: "✓";
+  border-style: solid;
+}
+
+/* 完成的任务不再显示 Need a nudge? */
+.discover-item.done .hint-more {
+  display: none;
+}
+
+/* Need a nudge?：低调的绿色字 + 展开箭头 */
+.discover-body .hint-more summary {
+  list-style: none;
+  color: #5F7A5A;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.discover-body .hint-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.discover-body .hint-more summary::after {
+  content: "›";
+  display: inline-block;
+  margin-left: 6px;
+  transform: rotate(90deg);
+}
+
+.discover-body .hint-more[open] summary::after {
+  transform: rotate(-90deg);
+}
+
+/* 展开后：提示占满一整行 */
+.discover-body .hint-more[open] {
+  flex-basis: 100%;
+}
+
+.discover-body .hint-more[open] summary {
+  text-align: right;
+}
+
+.discover-body .hint-more p {
+  margin: 8px 0 0;
+  color: #6E7A68;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.discover-body .reset-link {
+  color: #5F7A5A;
+}
+
+/* 对话列表：一条一张圆角卡片 */
+.messages-page .thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px 0;
+}
+
+.messages-page .thread {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background-color: #F8F0DD;
+  box-shadow: 0 6px 16px rgba(64, 86, 64, 0.05);
+  color: #354832;
+}
+
+.messages-page .thread:hover {
+  background-color: #F3E8CF;
+}
+
+.messages-page .thread-top span,
+.messages-page .thread-preview {
+  color: #6E7A68;
+}
+
+/* 头像换成柔和的黄、绿、桃色（Unknown 和 Gui 还是同一个颜色） */
+.messages-page .avatar {
+  color: #354832;
+}
+
+.messages-page .avatar-unknown,
+.messages-page .avatar-gui {
+  background-color: #F3D58C;
+}
+
+.messages-page .avatar-group {
+  background-color: #CFE0C3;
+}
+
+.messages-page .avatar-pig {
+  background-color: #F4CDB8;
+}
+
+.messages-page .avatar-instructor {
+  background-color: #D7E6DA;
+}
+
+/* 对话气泡 */
+.messages-page .bubble {
+  background-color: #F1EBDB;
+  color: #354832;
+}
+
+.messages-page .bubble-me {
+  background-color: #DCE7D0;
+}
+
+.messages-page .deleted-link {
+  align-self: flex-start;
+  margin: 50px auto;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  background-color: #E9EEDF;       /* 浅鼠尾草绿 */
+  color: #5F7A5A;                  /* 鼠尾草绿字 */
+  font-size: 0.875rem;
+  display: flex;                   /* 图标和文字排成一行 */
+  align-items: center;
+  gap: 8px;
+}
+
+.messages-page .deleted-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.messages-page .deleted-link:hover {
+  background-color: #DFE7D3;
+  text-decoration: none;
+}
+
+.about-page .about-section {
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(64, 86, 64, 0.05);
+  color: #354832;
+}
+
+.about-page .about-section:nth-child(1) { background-color: #E9EEDF; }   /* 浅鼠尾草绿 */
+.about-page .about-section:nth-child(2) { background-color: #F8F0DD; }   /* 浅奶油黄 */
+.about-page .about-section:nth-child(3) { background-color: #F6E6D8; }   /* 浅杏色 */
+
+.about-page .about-section a,
+.about-page .game-name {
+  color: #5F7A5A;
+}
+
+/* 主标题 Photos：Fraunces SemiBold（正体） */
+.photos-page #album .app-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+}
+
+/* 照片网格：外面一个奶油白圆角容器，照片之间 6px，照片圆角 10px */
+.photos-page .photo-grid {
+  gap: 6px;
+  margin: 16px 16px 0;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  background-color: #FFFCF5;
+  box-shadow: 0 6px 16px rgba(64, 86, 64, 0.05);
+}
+
+.photos-page .photo-grid img {
+  border-radius: 10px;
+}
+
+/* Albums 标题 */
+.photos-page .album-heading {
+  margin: 24px 20px 10px;
+  color: #354832;
+}
+
+/* Hidden 相册卡片：锁着是浅奶油黄，解锁后是浅鼠尾草绿 */
+.photos-page .album-row {
+  margin: 0 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  background-color: #F8F0DD;
+  box-shadow: 0 6px 16px rgba(64, 86, 64, 0.05);
+  color: #354832;
+}
+
+.photos-page .album-row:hover {
+  background-color: #F3E8CF;
+}
+
+.photos-page .album-row.unlocked {
+  background-color: #E9EEDF;
+}
+
+.photos-page .album-row span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.photos-page .album-name {
+  color: #354832;
+  font-weight: 700;
+}
+
+.album-lock {
+  width: 20px;
+  height: 20px;
+  color: #9A8150;
+}
+
+.album-row.unlocked .album-lock {
+  color: #5F7A5A;
+}
+
+.photos-page .album-count {
+  color: #74836C;
+}
+
+.album-count svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 单张照片：照片是重点，只加留白和圆角 */
+.photos-page .photo-view {
+  padding: 16px;
+}
+
+.photos-page .photo-full {
+  border-radius: 14px;
+}
+
+.photos-page .photo-info {
+  padding: 14px 4px 0;
+}
+
+.photos-page .photo-date {
+  color: #354832;
+}
+
+.photos-page .photo-meta,
+.photos-page .passcode-hint,
+.photos-page .hint-more {
+  color: #74836C;
+}
+
+/* 密码页面 */
+.photos-page .passcode {
+  border-color: #EADFC8;
+  background-color: #FFFCF5;
+  color: #354832;
+}
+
+.photos-page .passcode:valid {
+  border-color: #A3B98B;
+}
+
+.photos-page .unlock-link {
+  background-color: #A3B98B;
+  color: #354832;
+}
+
+.photos-page .passcode-label {
+  color: #354832;
+}
+
+.photos-page .hint-more summary {
+  color: #5F7A5A;
+}
+
+/* 歌曲列表：一首一张卡片，绿、黄交替 */
+.music-page .song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 16px 0;
+}
+
+.music-page .song {
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background-color: #F8F0DD;
+  box-shadow: 0 6px 16px rgba(64, 86, 64, 0.05);
+  color: #354832;
+}
+
+.music-page .song-list li:nth-child(odd) .song {
+  background-color: #E9EEDF;
+}
+
+.music-page a.song:hover {
+  background-color: #DFE7D3;
+}
+
+/* 不能播放的歌：整张卡片淡一点 */
+.music-page .song-off {
+  opacity: 0.75;
+}
+
+.music-page .song-art {
+  border-radius: 12px;
+}
+
+.music-page .song-text span {
+  color: #74836C;
+}
+
+/* 右边的圆形播放图标（只有第一首有） */
+.song-play {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  border-radius: 50%;
+  background-color: #FFFCF5;
+  color: #5F7A5A;
+}
+
+.song-play svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 底部说明：浅色小框 */
+.music-page .music-note {
+  margin: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: rgba(234, 229, 213, 0.6);
+  color: #74836C;
+}
+
+/* 播放页 */
+.music-page .player-title {
+  color: #354832;
+}
+
+.music-page .player-artist,
+.music-page .last-played {
+  color: #74836C;
+}
+
+.music-page .play-count {
+  background-color: #F8F0DD;
+  color: #354832;
+}
+
+/* --- Instagram：登录页 --- */
+.ig-page .passcode,
+.ending-page .composer-input {
+  border-color: #EADFC8;
+  background-color: #FFFCF5;
+  color: #354832;
+}
+
+.ig-page .passcode:valid {
+  border-color: #A3B98B;
+}
+
+.ig-page .unlock-link {
+  background-color: #A3B98B;
+  color: #354832;
+}
+
+.ig-page .passcode-hint,
+.ig-page .hint-more {
+  color: #74836C;
+}
+
+.ig-page .passcode-label,
+.ig-page .ig-handle {
+  color: #354832;
+}
+
+.ig-page .hint-more summary {
+  color: #5F7A5A;
+}
+
+/* --- Instagram：动态，每个帖子一张圆角卡片 --- */
+.ig-page .feed {
+  padding: 12px 16px 0;
+}
+
+.ig-page .post {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  overflow: hidden;                 /* 让图片也跟着卡片的圆角 */
+  background-color: #FFFCF5;
+  box-shadow: 0 6px 16px rgba(64, 86, 64, 0.05);
+  color: #354832;
+}
+
+.ig-page .avatar {
+  border: 2px solid #E9EEDF;
+}
+
+.ig-page .post-date,
+.ig-page .post-comments summary,
+.ig-page .feed-end {
+  color: #74836C;
+}
+
+.ig-page .post-comments summary {
+  font-weight: 500;
+}
+
+/* --- 结局页：深橄榄绿的夜晚，奶油色文字 --- */
+.ending-page .ending-screen {
+  background-color: #354832;
+  color: #FAF7EE;
+}
+
+.ending-page .ending-text,
+.ending-page .ending-small,
+.ending-page .ending-card small {
+  color: #DCE4CF;
+}
+
+.ending-page .ending-card {
+  border: 1px solid rgba(250, 247, 238, 0.18);
+  border-radius: 18px;
+  background-color: rgba(250, 247, 238, 0.1);
+}
+
+/* 两个选择一样的颜色：没有对错 */
+.ending-page .choice-btn {
+  background-color: #FAF7EE;
+  color: #354832;
+}
+
+.ending-page .choice-btn:hover {
+  background-color: #E9EEDF;
+}
+
+/* 回复页：气泡和输入框 */
+.ending-page .bubble {
+  background-color: #F1EBDB;
+  color: #354832;
+}
+
+.ending-page .bubble-me {
+  background-color: #DCE7D0;
+}
+
+.ending-page .composer {
+  border-top-color: #EADFC8;
+}
+
+.ending-page .send-link {
+  background-color: #A3B98B;
+  color: #354832;
 }
 
 @media (max-width: 480px) {

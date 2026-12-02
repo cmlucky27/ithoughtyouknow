@@ -19,7 +19,7 @@
     <script src="scripts/scripts.js" defer></script>
   </head>
   <body>
-  <main class="stage">
+  <main class="stage discover-page">
     <div class="phone">
       <div class="phone-screen">
             <div class="status-bar" aria-hidden="true">
@@ -53,74 +53,94 @@
 
         
             <a class="progress-card widget-progress" href="index.html#home">
-              <span class="widget-label">Memories Recovered</span>
-              <span class="widget-number">0%</span>
-              <span class="widget-bar"><span class="widget-fill"></span></span>
-              <span class="widget-hint">Start anywhere</span>
-            </a>
+  <span class="widget-label">Memories Recovered</span>
+  <span class="widget-number">0%</span>
+  <span class="widget-bar"><span class="widget-fill"></span></span>
+  <span class="discover-count">0 of 5 memories recovered</span>
+  <span class="widget-hint">Start anywhere</span>
+</a>
 
-            <ul class="discover-list">
-              <li class="discover-item" id="item-messages">
-                <div class="discover-top">
-                  <strong>Messages</strong>
-                  <span class="discover-status">Not yet</span>
-                </div>
-                <p class="discover-task">Recover the deleted conversation · 25%</p>
-                <details class="hint-more">
-                  <summary>Need a nudge?</summary>
-                  <p>A conversation was deleted the night before. Messages keeps deleted threads for a while.</p>
-                </details>
-              </li>
+<ul class="discover-list">
+  <li class="discover-item" id="item-messages">
+    <img class="discover-icon" src="images/icon-messages.webp" alt="" width="44" height="44">
+    <div class="discover-top">
+      <strong>Messages</strong>
+      <span class="discover-pct">25%</span>
+    </div>
+    <p class="discover-task">Recover the deleted conversation</p>
+    <div class="discover-foot">
+      <span class="discover-status">Not yet</span>
+      <details class="hint-more">
+        <summary>Need a nudge?</summary>
+        <p>A conversation was deleted the night before. Messages keeps deleted threads for a while.</p>
+      </details>
+    </div>
+  </li>
 
-              <li class="discover-item" id="item-photos">
-                <div class="discover-top">
-                  <strong>Photos</strong>
-                  <span class="discover-status">Not yet</span>
-                </div>
-                <p class="discover-task">Unlock the Hidden album · 25%</p>
-                <details class="hint-more">
-                  <summary>Need a nudge?</summary>
-                  <p>The Hidden album’s hint points to a song. Check how many times it was played.</p>
-                </details>
-              </li>
+  <li class="discover-item" id="item-photos">
+    <img class="discover-icon" src="images/icon-photos.webp" alt="" width="44" height="44">
+    <div class="discover-top">
+      <strong>Photos</strong>
+      <span class="discover-pct">25%</span>
+    </div>
+    <p class="discover-task">Unlock the Hidden album</p>
+    <div class="discover-foot">
+      <span class="discover-status">Not yet</span>
+      <details class="hint-more">
+        <summary>Need a nudge?</summary>
+        <p>The Hidden album’s hint points to a song. Check how many times it was played.</p>
+      </details>
+    </div>
+  </li>
 
-              <li class="discover-item" id="item-instagram">
-                <div class="discover-top">
-                  <strong>Instagram</strong>
-                  <span class="discover-status">Not yet</span>
-                </div>
-                <p class="discover-task">Log in to @cino.wav · 20%</p>
-                <details class="hint-more">
-                  <summary>Need a nudge?</summary>
-                  <p>“A little friend” lives in a terrarium. Look for the name in Photos, then add the year Cino and Gui met.</p>
-                </details>
-              </li>
+  <li class="discover-item" id="item-instagram">
+    <img class="discover-icon" src="images/icon-instagram.webp" alt="" width="44" height="44">
+    <div class="discover-top">
+      <strong>Instagram</strong>
+      <span class="discover-pct">20%</span>
+    </div>
+    <p class="discover-task">Log in to @cino.wav</p>
+    <div class="discover-foot">
+      <span class="discover-status">Not yet</span>
+      <details class="hint-more">
+        <summary>Need a nudge?</summary>
+        <p>“A little friend” lives in a terrarium. Look for the name in Photos, then add the year Cino and Gui met.</p>
+      </details>
+    </div>
+  </li>
 
-              <li class="discover-item" id="item-music">
-                <div class="discover-top">
-                  <strong>Music</strong>
-                  <span class="discover-status">Not yet</span>
-                </div>
-                <p class="discover-task">Open the most-played song · 10%</p>
-                <details class="hint-more">
-                  <summary>Need a nudge?</summary>
-                  <p>Only one song in the Library can be opened.</p>
-                </details>
-              </li>
+  <li class="discover-item" id="item-music">
+    <img class="discover-icon" src="images/icon-music.webp" alt="" width="44" height="44">
+    <div class="discover-top">
+      <strong>Music</strong>
+      <span class="discover-pct">10%</span>
+    </div>
+    <p class="discover-task">Open the most-played song</p>
+    <div class="discover-foot">
+      <span class="discover-status">Not yet</span>
+      <details class="hint-more">
+        <summary>Need a nudge?</summary>
+        <p>Only one song in the Library can be opened.</p>
+      </details>
+    </div>
+  </li>
 
-              <li class="discover-item" id="item-memos">
-                <div class="discover-top">
-                  <strong>Voice Memos</strong>
-                  <span class="discover-status">Not yet</span>
-                </div>
-                <p class="discover-task">Unlock and play “Unsent” · 20%</p>
-                <details class="hint-more">
-                  <summary>Need a nudge?</summary>
-                  <p>“The day we fought” has a date on a hidden photo. Write it as six digits: MMDDYY.</p>
-                </details>
-              </li>
-            </ul>
-
+  <li class="discover-item" id="item-memos">
+    <img class="discover-icon" src="images/icon-memos.webp" alt="" width="44" height="44">
+    <div class="discover-top">
+      <strong>Voice Memos</strong>
+      <span class="discover-pct">20%</span>
+    </div>
+    <p class="discover-task">Unlock and play “Unsent”</p>
+    <div class="discover-foot">
+      <span class="discover-status">Not yet</span>
+      <details class="hint-more">
+        <summary>Need a nudge?</summary>
+        <p>“The day we fought” has a date on a hidden photo. Write it as six digits: MMDDYY.</p>
+      </details>
+    </div>
+  </li>
+</ul>
            
             <a class="reset-link" href="index.html#reset">Start over</a>
           </div>
