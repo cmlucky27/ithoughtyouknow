@@ -11,7 +11,7 @@ function checkMilestone() {
     localStorage.setItem("music", "found");
   } else if (screen === "#memo-unsent") {  
     localStorage.setItem("memos", "found");
-  } else if (screen === "#reset") {        // 重新开始：清空进度
+  } else if (screen === "#reset") {        
     localStorage.clear();
   }
 }
@@ -94,17 +94,41 @@ function showUnlocked() {
   }
 }
 
-// 5. 页面打开时先运行一次
-checkMilestone();
-showProgress();
-showDiscoveries();
-showUnlocked();                                     // 第 32 步加
-
-// 6. 之后每次网址的 # 变了（点了页面里的链接），再检查一次
-window.addEventListener("hashchange", checkMilestone);
-window.addEventListener("hashchange", showUnlocked);  // 第 32 步加：从 Hidden 回到 Photos 时马上变绿
 
 checkMilestone();
 showProgress();
 showDiscoveries();
+showUnlocked();                                     
+
+
 window.addEventListener("hashchange", checkMilestone);
+window.addEventListener("hashchange", showUnlocked);  
+
+checkMilestone();
+showProgress();
+showDiscoveries();
+window.addEventListener("hashchange", checkMilestone);
+
+function showRealTime() {
+  const now = new Date();
+
+  let hours = now.getHours();
+  let minutes = now.getMinutes();
+
+  hours = hours % 12;
+  if (hours === 0) {
+    hours = 12;
+  }
+
+  if (minutes < 10) {
+    minutes = "0" + minutes;
+  }
+
+  const clocks = document.querySelectorAll(".real-time");
+  for (const clock of clocks) {
+    clock.textContent = hours + ":" + minutes;
+  }
+}
+
+showRealTime();
+setInterval(showRealTime, 1000);
