@@ -185,7 +185,7 @@ summary:focus-visible {
 .home-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: 84px 84px 92px 76px;
+    grid-template-rows: minmax(84px, auto) minmax(84px, auto) 92px 76px;
   gap: 12px;
 }
 
@@ -1785,7 +1785,6 @@ a.song:hover {
 .about-page .about-section:nth-child(2) { background-color: #F8F0DD; }   /* 浅奶油黄 */
 .about-page .about-section:nth-child(3) { background-color: #F6E6D8; }   /* 浅杏色 */
 
-.about-page .reset-link,
 .discover-body .reset-link {
   display: block;
   width: fit-content;
@@ -2248,6 +2247,43 @@ a.song:hover {
   outline-offset: 3px;
 }
 
+/* ========== 深色模式 ========== */
+
+/* App 页面：颜色整体反转 */
+html.dark .app-screen {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* 图片再反转一次，变回原本的颜色 */
+html.dark .app-screen img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* 主屏和锁屏：壁纸盖一层半透明的深色，像晚上 */
+html.dark #home,
+html.dark #lock {
+  box-shadow: inset 0 0 0 100vmax rgba(10, 14, 10, 0.4);
+}
+
+/* ========== 字体大小 ========== */
+
+html.text-small {
+  font-size: 87.5%;    /* 16px × 87.5% = 14px */
+}
+
+html.text-large {
+  font-size: 112.5%;   /* 16px × 112.5% = 18px */
+}
+
+/* ========== 减少动态效果 ========== */
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* 动画 */
 @keyframes intro-fade-in {
   from { opacity: 0; }
@@ -2262,6 +2298,185 @@ a.song:hover {
 @keyframes intro-slide-in {
   from { opacity: 0; transform: translateX(16px); }
   to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ========== Unlock 按钮的提示 ========== */
+
+.unlock-btn.hint {
+  position: relative;
+  animation: unlock-pulse 1.6s ease-in-out infinite;
+}
+
+/* ========== Settings 页面 ========== */
+
+.settings-page {
+  background-color: #FAF7EE;
+}
+
+.settings-page .app-title {
+  color: #354832;
+}
+
+.settings-page .back-link {
+  color: #5F7A5A;
+}
+
+.settings-body {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 8px 20px 24px;
+}
+
+.settings-label {
+  margin: 20px 4px 8px;
+  color: #74836C;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.settings-group {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background-color: #FFFCF5;
+  box-shadow: 0 6px 16px rgba(64, 86, 64, 0.05);
+}
+
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 16px;
+  color: #354832;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.settings-row + .settings-row {
+  border-top: 1px solid #EADFC8;
+}
+
+.settings-button {
+  border: none;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+}
+
+.settings-arrow {
+  color: #A3B98B;
+  font-size: 1.25rem;
+}
+
+/* iPhone 风格的开关 */
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 50px;
+  height: 30px;
+  margin: 0;
+  border-radius: 999px;
+  background-color: #D9E2CF;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease;
+}
+
+.switch:checked {
+  background-color: #8FA886;
+}
+
+.switch:checked::before {
+  transform: translateX(20px);
+}
+
+/* 字体大小的三选一 */
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background-color: #E9EEDF;
+}
+
+.segmented label {
+  cursor: pointer;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+}
+
+.segmented span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 30px;
+  border-radius: 8px;
+  color: #5F7A5A;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.segmented label:nth-child(1) span { font-size: 0.75rem; }
+.segmented label:nth-child(2) span { font-size: 0.9375rem; }
+.segmented label:nth-child(3) span { font-size: 1.125rem; }
+
+.segmented input:checked + span {
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  color: #354832;
+}
+
+.switch:focus-visible,
+.segmented input:focus-visible + span,
+.settings-button:focus-visible {
+  outline: 3px solid #F6CB72;
+  outline-offset: 2px;
+}
+
+/* 一圈金色的光往外扩散，同时按钮轻轻放大 */
+@keyframes unlock-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(246, 203, 114, 0.8);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 14px rgba(246, 203, 114, 0);
+  }
+}
+
+
+/* 系统设置了「减少动态效果」的玩家：关掉所有动画 */
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .intro.closing,
+  .intro-slide.active,
+  .unlock-btn.hint,
+  .unlock-btn.hint::before {
+    animation: none;
+  }
 }
 
 @media (max-width: 480px) {

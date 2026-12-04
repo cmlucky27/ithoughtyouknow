@@ -104,16 +104,59 @@
                 <img src="images/icon-about.webp" alt="" width="60" height="60">
                 <span class="app-name">About</span>
               </a>
-              <div class="app">
+               <a class="app" href="#settings">
                 <img src="images/icon-settings.webp" alt="" width="60" height="60">
                 <span class="app-name">Settings</span>
-              </div>
+              </a>
 
             </nav>
 
           </section>   <!-- ← 主屏在这里结束，这一行千万不能删 -->
          
-       
+               <!-- 设置页面 -->
+        <section class="screen app-screen settings-page" id="settings">
+          <header class="app-header">
+            <a class="back-link" href="#home">Home</a>
+            <h1 class="app-title">Settings</h1>
+          </header>
+
+          <div class="settings-body">
+
+            <p class="settings-label">Display</p>
+            <div class="settings-group">
+              <label class="settings-row" for="dark-toggle">
+                <span>Dark mode</span>
+                <input class="switch" id="dark-toggle" type="checkbox">
+              </label>
+
+              <div class="settings-row">
+                <span id="text-size-label">Text size</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="text-size-label">
+                  <label><input type="radio" name="text-size" value="small"><span>A</span></label>
+                  <label><input type="radio" name="text-size" value="default" checked><span>A</span></label>
+                  <label><input type="radio" name="text-size" value="large"><span>A</span></label>
+                </div>
+              </div>
+            </div>
+
+            <p class="settings-label">Accessibility</p>
+            <div class="settings-group">
+              <label class="settings-row" for="motion-toggle">
+                <span>Reduce motion</span>
+                <input class="switch" id="motion-toggle" type="checkbox">
+              </label>
+            </div>
+
+            <p class="settings-label">Story</p>
+            <div class="settings-group">
+              <button class="settings-row settings-button" id="replay-intro" type="button">
+                <span>Show intro again</span>
+                <span class="settings-arrow">›</span>
+              </button>
+            </div>
+
+          </div>
+        </section>
 
         <section class="screen start" id="lock">
          <div class="lock-clock">

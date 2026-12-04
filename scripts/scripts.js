@@ -12,7 +12,10 @@ function checkMilestone() {
   } else if (screen === "#memo-unsent") {  
     localStorage.setItem("memos", "found");
   } else if (screen === "#reset") {        
-    localStorage.clear();
+    const progress = ["messages", "photos", "instagram", "music", "memos", "introSeen"];
+    progress.forEach((name) => {
+      localStorage.removeItem(name);
+    });
   }
 }
 
@@ -177,6 +180,12 @@ function setupIntro() {
     setTimeout(() => {
       intro.hidden = true;               // 0.3 秒后真正藏起来
       intro.classList.remove("closing");
+         // 让 Unlock 按钮发光
+      const unlock = document.querySelector(".unlock-btn");
+      unlock.classList.add("hint");
+      unlock.addEventListener("click", () => {
+        unlock.classList.remove("hint");
+      });
     }, 300);
   }
 
@@ -192,3 +201,106 @@ function setupIntro() {
 }
 
 setupIntro();
+
+// ========== Settings：深色模式、字体大小、减少动态效果 ==========
+
+// 按照存下来的设置，给 <html> 加上或去掉 class（每个页面都会执行）
+function applySettings() {
+  const root = document.documentElement;   // 就是 <html> 这个元素
+
+  root.classList.toggle("dark", localStorage.getItem("dark") === "on");
+  root.classList.toggle("reduce-motion", localStorage.getItem("motion") === "reduce");
+
+  root.classList.remove("text-small", "text-large");
+  const size = localStorage.getItem("textSize");
+  if (size === "small" || size === "large") {
+    root.classList.add("text-" + size);
+  }
+}
+
+// 让 Settings 页面上的开关和按钮起作用（只有 index.html 有）
+function setupSettings() {
+  const darkToggle = document.querySelector("#dark-toggle");
+
+  if (darkToggle === null) {
+    return;
+  }
+
+  const motionToggle = document.querySelector("#motion-toggle");
+  const sizeOptions = document.querySelectorAll('input[name="text-size"]');
+  const replayButton = document.querySelector("#replay-intro");
+
+  // 1. 打开页面时，让开关显示成之前存的状态
+  darkToggle.checked = localStorage.getItem("dark") === "on";
+  motionToggle.checked = localStorage.getItem("motion") === "reduce";
+
+  const savedSize = localStorage.getItem("textSize") || "default";
+  sizeOptions.forEach((option) => {
+    option.checked = option.value === savedSize;
+  });
+
+  // 2. 深色模式开关
+  darkToggle.addEventListener("change", () => {
+    if (darkToggle.checked) {
+      localStorage.setItem("dark", "on");
+    } else {
+      localStorage.removeItem("dark");
+    }
+    applySettings();
+  });
+
+  // 3. 减少动态效果开关
+  motionToggle.addEventListener("change", () => {
+    if (motionToggle.checked) {
+      localStorage.setItem("motion", "reduce");
+    } else {
+      localStorage.removeItem("motion");
+    }
+    applySettings();
+  });
+
+  // 4. 字体大小：三个选项哪个被选中，就存哪个
+  sizeOptions.forEach((option) => {
+    option.addEventListener("change", () => {
+      localStorage.setItem("textSize", option.value);
+      applySettings();
+    });
+  });
+
+  // 5. 重新显示引导卡片
+  replayButton.addEventListener("click", () => {
+    localStorage.removeItem("introSeen");
+    location.hash = "lock";      // 回到锁屏
+    location.reload();           // 重新载入页面，引导卡片就会出现
+  });
+}
+
+applySettings();
+setupSettings();
+
+// ========== 已经解开的密码，不用再输一次 ==========
+function skipSolvedPasscodes() {
+
+  // Photos：Hidden 相册那一行，直接通向相册
+  const albumRow = document.querySelector(".album-row");
+  if (albumRow !== null && localStorage.getItem("photos") === "found") {
+    albumRow.href = "#hidden";
+  }
+
+  // Voice Memos：上锁的那条录音，直接通向录音
+  const lockedMemo = document.querySelector(".memo-locked");
+  if (lockedMemo !== null && localStorage.getItem("memos") === "found") {
+    lockedMemo.href = "#memo-unsent";
+  }
+
+  // Instagram：打开 App 时，如果已经登录过，直接跳到首页
+  const login = document.querySelector("#ig-login");
+  if (login !== null && localStorage.getItem("instagram") === "found") {
+    if (location.hash === "" || location.hash === "#ig-login") {
+      location.replace("#feed");
+    }
+  }
+}
+
+skipSolvedPasscodes();
+window.addEventListener("hashchange", skipSolvedPasscodes);
