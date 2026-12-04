@@ -1784,6 +1784,20 @@ a.song:hover {
 .about-page .about-section:nth-child(2) { background-color: #F8F0DD; }   /* 浅奶油黄 */
 .about-page .about-section:nth-child(3) { background-color: #F6E6D8; }   /* 浅杏色 */
 
+.about-page .reset-link,
+.discover-body .reset-link {
+  display: block;
+  width: fit-content;
+  margin: 24px auto 40px;
+  padding: 12px 32px;
+  border-radius: 999px;
+  background-color: #8FA886;
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(64, 86, 64, 0.15);
+}
+
 .about-page .about-section a,
 .about-page .game-name {
   color: #5F7A5A;
