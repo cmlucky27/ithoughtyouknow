@@ -2116,9 +2116,14 @@ a.song:hover {
 }
 
 @media (max-width: 480px) {
+  html,
+  body {
+    background-color: #FAF7EE;
+  }
+
   .stage {
-    min-height: 100dvh;      /* 只算看得见的区域，扣掉网址栏 */
-    align-items: stretch;    /* 手机框贴满，不再上下居中 */
+    min-height: 100lvh;     
+    align-items: stretch;    
   }
 
   .stage::before {
@@ -2127,8 +2132,7 @@ a.song:hover {
 
   .phone {
     width: 100%;
-    height: 100vh;           /* 旧浏览器的备用 */
-    height: 100dvh;
+    height: 100lvh;           
     padding: 0;
     border: none;
     border-radius: 0;
@@ -2149,4 +2153,9 @@ a.song:hover {
   .status-bar {
     display: none;           /* 真手机上用系统自己的时间 */
   }
+
+  .app-screen {
+    padding-bottom: 120px;   /* 底部留空，最后的内容能滚到网址栏上面 */
+  }
+
 }
