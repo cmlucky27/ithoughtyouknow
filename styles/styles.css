@@ -2116,6 +2116,154 @@ a.song:hover {
   color: #354832;
 }
 
+.intro {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background-color: rgba(53, 72, 50, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: intro-fade-in 0.4s ease;
+}
+
+/* 有 hidden 属性时一定要藏起来 */
+.intro[hidden] {
+  display: none;
+}
+
+/* 关闭时淡出 */
+.intro.closing {
+  animation: intro-fade-out 0.3s ease forwards;
+}
+
+/* 中间的卡片 */
+.intro-card {
+  width: 100%;
+  max-width: 320px;
+  padding: 28px 24px 20px;
+  border-radius: 24px;
+  background-color: #FFFCF5;
+  color: #354832;
+  box-shadow: 0 20px 40px rgba(41, 54, 40, 0.25);
+}
+
+/* 每一张内容：默认藏起来，有 active 的那张才显示 */
+.intro-slide {
+  display: none;
+  min-height: 150px;
+}
+
+.intro-slide.active {
+  display: block;
+  animation: intro-slide-in 0.35s ease;
+}
+
+.intro-step {
+  margin: 0 0 8px;
+  color: #8FA886;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.intro-slide h2 {
+  margin: 0 0 10px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.intro-slide p:last-child {
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* 下面的三个小圆点 */
+.intro-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0 18px;
+}
+
+.intro-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #D9E2CF;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.intro-dot.active {
+  width: 22px;              /* 当前这一页的圆点拉长成小胶囊 */
+  border-radius: 999px;
+  background-color: #8FA886;
+}
+
+/* Skip 和 Next 按钮 */
+.intro-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.intro-skip,
+.intro-next {
+  border: none;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.intro-skip {
+  padding: 10px 4px;
+  background: none;
+  color: #74836C;
+}
+
+.intro-next {
+  padding: 12px 28px;
+  border-radius: 999px;
+  background-color: #8FA886;
+  color: #FFFFFF;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.intro-next:hover {
+  background-color: #5F7A5A;
+}
+
+.intro-next:active {
+  transform: scale(0.96);   /* 按下去时稍微缩小一点 */
+}
+
+.intro-skip:focus-visible,
+.intro-next:focus-visible {
+  outline: 3px solid #F6CB72;
+  outline-offset: 3px;
+}
+
+/* 动画 */
+@keyframes intro-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes intro-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes intro-slide-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
 @media (max-width: 480px) {
   html,
   body {

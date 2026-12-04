@@ -131,3 +131,64 @@ function showRealTime() {
 
 showRealTime();
 setInterval(showRealTime, 1000);
+
+
+function setupIntro() {
+  const intro = document.querySelector("#intro");
+
+  if (intro === null) {
+    return;
+  }
+
+  if (localStorage.getItem("introSeen") === "yes") {
+    return;
+  }
+
+  const slides = intro.querySelectorAll(".intro-slide");
+  const dots = intro.querySelectorAll(".intro-dot");
+  const nextButton = intro.querySelector(".intro-next");
+  const skipButton = intro.querySelector(".intro-skip");
+  let current = 0;                       // 现在显示第几张（从 0 开始数）
+
+  intro.hidden = false;                  // 去掉 hidden，引导层出现
+  nextButton.focus();                    // 键盘玩家可以直接按 Enter
+
+  // 换到第 number 张卡片
+  function showSlide(number) {
+    slides[current].classList.remove("active");
+    dots[current].classList.remove("active");
+
+    current = number;
+
+    slides[current].classList.add("active");
+    dots[current].classList.add("active");
+
+  
+    if (current === slides.length - 1) {
+      nextButton.textContent = "Start";
+    }
+  }
+
+  // 关闭引导层
+  function closeIntro() {
+    localStorage.setItem("introSeen", "yes");
+    intro.classList.add("closing");      // 播放淡出动画
+
+    setTimeout(() => {
+      intro.hidden = true;               // 0.3 秒后真正藏起来
+      intro.classList.remove("closing");
+    }, 300);
+  }
+
+  nextButton.addEventListener("click", () => {
+    if (current < slides.length - 1) {
+      showSlide(current + 1);            // 还没到最后一张：翻下一页
+    } else {
+      closeIntro();                      // 已经是最后一张：关闭
+    }
+  });
+
+  skipButton.addEventListener("click", closeIntro);
+}
+
+setupIntro();
