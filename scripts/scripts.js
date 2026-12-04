@@ -107,7 +107,6 @@ window.addEventListener("hashchange", showUnlocked);
 checkMilestone();
 showProgress();
 showDiscoveries();
-window.addEventListener("hashchange", checkMilestone);
 
 function showRealTime() {
   const now = new Date();

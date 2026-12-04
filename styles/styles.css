@@ -15,7 +15,8 @@ body {
   font-size: 0.9375rem; 
 }
 
-a:focus-visible {
+a:focus-visible,
+summary:focus-visible {
   outline: 3px solid #F6CB72;
   outline-offset: 3px;
 }
@@ -2140,8 +2141,9 @@ a.song:hover {
     box-shadow: none;
   }
 
-  .phone-screen {
+   .phone-screen {
     border-radius: 0;
+    background-color: #FAF7EE;   
   }
 
   .stage,
@@ -2151,11 +2153,10 @@ a.song:hover {
   }
 
   .status-bar {
-    display: none;           /* 真手机上用系统自己的时间 */
+    display: none;           
   }
 
-  .app-screen {
-    padding-bottom: 120px;   /* 底部留空，最后的内容能滚到网址栏上面 */
+ .app-screen {
+    height: 100dvh;   
   }
-
 }
