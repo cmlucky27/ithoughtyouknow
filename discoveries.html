@@ -42,6 +42,17 @@
             <span class="battery"><span class="battery-level"></span></span>
          </span>
     </div>
+    <section class="screen confirm-screen" id="confirm-reset">
+          <div class="confirm-card" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+            <h2 class="confirm-title" id="confirm-title">Start over?</h2>
+            <p class="confirm-text" id="confirm-text">All the memories you've recovered will be erased. Your settings will stay the same.</p>
+            <div class="confirm-buttons">
+              <a class="confirm-btn confirm-cancel" href="#discoveries">Cancel</a>
+              <a class="confirm-btn confirm-reset" href="index.html#reset">Start over</a>
+            </div>
+          </div>
+        </section>
+        
         <section class="screen start app-screen" id="discoveries">
           <header class="app-header">
             <a class="back-link" href="index.html#home">Home</a>
@@ -73,6 +84,10 @@
       <details class="hint-more">
         <summary>Need a nudge?</summary>
         <p>A conversation was deleted the night before. Messages keeps deleted threads for a while.</p>
+        <details class="answer-more">
+          <summary>Need the answer?</summary>
+          <p>Open Messages, scroll down to <strong>Recently Deleted</strong>, and tap Gui’s conversation. This recovers the earlier messages; no password is needed.</p>
+        </details>
       </details>
     </div>
   </li>
@@ -89,6 +104,10 @@
       <details class="hint-more">
         <summary>Need a nudge?</summary>
         <p>The Hidden album’s hint points to a song. Check how many times it was played.</p>
+        <details class="answer-more">
+          <summary>Need the answer?</summary>
+          <ol><li>Open Music and select <em>I Thought You Knew</em>.</li><li>Look at <strong>Times Played: 127</strong>. The Hidden album needs four digits, so put a zero in front of 127.</li><li>Return to Photos and open Hidden.</li></ol><p><strong>Passcode: 0127</strong></p>
+        </details>
       </details>
     </div>
   </li>
@@ -105,6 +124,10 @@
       <details class="hint-more">
         <summary>Need a nudge?</summary>
         <p>“A little friend” lives in a terrarium. Find its name in Photos, then check Cino and Gui’s earliest conversation in Messages for the year they met — not the year the gift arrived.</p>
+        <details class="answer-more">
+          <summary>Need the answer?</summary>
+          <ol><li>Look at the terrarium photo in Photos. The label says <strong>Miso</strong>.</li><li>In Messages, open Recently Deleted and recover Gui’s conversation. The earliest messages are from June 18, <strong>2024</strong>. That is the year they met, rather than the year Miso arrived.</li><li>Join the pet’s name and the meeting year without spaces.</li></ol><p><strong>Password: Miso2024</strong> (not case-sensitive).</p>
+        </details>
       </details>
     </div>
   </li>
@@ -121,6 +144,10 @@
       <details class="hint-more">
         <summary>Need a nudge?</summary>
         <p>Only one song in the Library can be opened.</p>
+        <details class="answer-more">
+          <summary>Need the answer?</summary>
+          <p>Open Music, tap <strong>I Thought You Knew</strong> by Cabin 4, and use the audio player. This is the only playable song; no password is needed.</p>
+        </details>
       </details>
     </div>
   </li>
@@ -137,12 +164,16 @@
       <details class="hint-more">
         <summary>Need a nudge?</summary>
         <p>Find Gui’s Instagram post about that day. Check the comments for the name of the sport. Use one English word, not a date.</p>
+        <details class="answer-more">
+          <summary>Need the answer?</summary>
+          <ol><li>Log in to Instagram and find Gui’s July 14, 2024 post about leaving the court together.</li><li>Expand the comments. Cino says Gui still owes him a proper <strong>basketball</strong> lesson.</li><li>Open Voice Memos and enter the sport in He Had My Back.</li></ol><p><strong>Password: basketball</strong> (not case-sensitive).</p>
+        </details>
       </details>
     </div>
   </li>
 </ul>
            
-            <a class="reset-link" href="index.html#reset">Start over</a>
+             <a class="reset-link" href="#confirm-reset">Start over</a>
           </div>
         </section>
 

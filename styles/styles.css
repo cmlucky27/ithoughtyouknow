@@ -1179,6 +1179,22 @@ a.song:hover {
   background: rgba(255, 252, 239, 0.6);   /* 奶油白 */
 }
 
+/* All memories found: the same gentle gold reminder as Unlock. */
+#home .widget-progress.is-complete {
+  outline: 2px solid #F6CB72;
+  outline-offset: 2px;
+  animation: memory-ready-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes memory-ready-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(246, 203, 114, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(246, 203, 114, 0);
+  }
+}
+
 #home .widget-calendar {
   background: rgba(233, 244, 230, 0.6);   /* 浅薄荷绿 */
 }
@@ -1695,6 +1711,44 @@ a.song:hover {
   line-height: 1.45;
 }
 
+/* A second, opt-in level of help: reveal the actual solution. */
+.discover-body .answer-more {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background-color: #F8F0DD;
+  border-radius: 10px;
+}
+
+.discover-body .hint-more .answer-more > summary {
+  color: #7A6331;
+  text-align: left;
+  font-weight: 700;
+}
+
+.discover-body .hint-more .answer-more > summary::after {
+  transform: rotate(90deg);
+}
+
+.discover-body .hint-more .answer-more[open] > summary::after {
+  transform: rotate(-90deg);
+}
+
+.discover-body .answer-more ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: #354832;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.discover-body .answer-more li + li {
+  margin-top: 5px;
+}
+
+.discover-body .answer-more p {
+  color: #354832;
+}
+
 .discover-body .reset-link {
   color: #5F7A5A;
 }
@@ -1755,6 +1809,38 @@ a.song:hover {
 
 .messages-page .bubble-me {
   background-color: #DCE7D0;
+}
+
+/* Locked composer: the story is read-only until the final response. */
+.messages-page .composer-locked {
+  flex-shrink: 0;
+  align-items: center;
+  padding-bottom: 16px;
+}
+
+.messages-page .composer-locked .composer-input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  background-color: #F0EFE9;
+  color: #626A60;
+  opacity: 1;
+  line-height: 1.4;
+  font-size: 0.8125rem;
+  cursor: not-allowed;
+}
+
+.messages-page .locked-send {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  background-color: #DEDDD7;
+  color: #777B73;
+  cursor: not-allowed;
 }
 
 .messages-page .deleted-link {
@@ -1897,6 +1983,25 @@ a.song:hover {
 
 .photos-page .photo-info {
   padding: 14px 4px 0;
+}
+
+/* Personal photo captions, written from Cino’s point of view. */
+.photos-page .photo-note {
+  margin: 14px 0 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: #E9EEDF;
+  color: #354832;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.photos-page .photo-note span {
+  display: block;
+  margin-bottom: 4px;
+  color: #5F7A5A;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .photos-page .photo-date {
@@ -2481,9 +2586,65 @@ html.reduce-motion *::after {
   .intro.closing,
   .intro-slide.active,
   .unlock-btn.hint,
-  .unlock-btn.hint::before {
+  .unlock-btn.hint::before,
+  #home .widget-progress.is-complete {
     animation: none;
   }
+}
+
+.confirm-screen {
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background-color: rgba(53, 72, 50, 0.55);
+}
+
+.confirm-card {
+  width: 100%;
+  max-width: 300px;
+  padding: 24px 20px 18px;
+  border-radius: 22px;
+  background-color: #FFFCF5;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(41, 54, 40, 0.25);
+  animation: intro-fade-in 0.25s ease;
+}
+
+.confirm-title {
+  margin: 0 0 8px;
+  color: #354832;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.confirm-text {
+  margin: 0 0 20px;
+  color: #6E7A68;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.confirm-btn {
+  flex: 1;
+  padding: 12px 0;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.confirm-cancel {
+  background-color: #E9EEDF;
+  color: #354832;
+}
+
+.confirm-reset {
+  background-color: rgba(246, 203, 114, 0);  
+  color: #354832;
 }
 
 @media (max-width: 480px) {

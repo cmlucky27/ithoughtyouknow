@@ -54,6 +54,7 @@ function showProgress() {
   const percent = getProgress();
   number.textContent = percent + "%";
   fill.style.width = percent + "%";
+  widget.classList.toggle("is-complete", percent === 100);
 
   if (percent === 100) {
     hint.textContent = "All memories recovered. Tap to continue.";
@@ -304,3 +305,107 @@ function skipSolvedPasscodes() {
 
 skipSolvedPasscodes();
 window.addEventListener("hashchange", skipSolvedPasscodes);
+
+// Swipe right from the phone's left edge to return Home.
+function setupSwipeHome() {
+  const phoneScreen = document.querySelector(".phone-screen");
+  if (!phoneScreen || document.querySelector(".ending-page")) return;
+
+  const edgeWidth = 36;
+  const swipeDistance = 75;
+  let start = null;
+  let wheelDistance = 0;
+  let lastWheelTime = 0;
+  let returningHome = false;
+
+  function inApp() {
+    const active = document.querySelector(".screen:target") ||
+      document.querySelector(".screen.start");
+    return active !== null && active.classList.contains("app-screen");
+  }
+
+  function isControl(target) {
+    return target instanceof Element &&
+      target.closest("a, button, input, textarea, select, label, summary, audio") !== null;
+  }
+
+  function startAtEdge(x, y, target) {
+    const left = phoneScreen.getBoundingClientRect().left;
+    if (inApp() && !isControl(target) && x >= left && x <= left + edgeWidth) {
+      start = { x, y };
+    } else {
+      start = null;
+    }
+  }
+
+  function finishSwipe(x, y) {
+    if (start === null) return;
+    const dx = x - start.x;
+    const dy = y - start.y;
+    start = null;
+    if (dx >= swipeDistance && dx > Math.abs(dy) * 1.5) {
+      goHome();
+    }
+  }
+
+  function goHome() {
+    if (!inApp() || returningHome) return;
+    returningHome = true;
+    location.href = "index.html#home";
+    // Settings is on index.html, so allow another swipe after a hash change.
+    setTimeout(() => { returningHome = false; }, 500);
+  }
+
+  // Touchscreen: preserve vertical scrolling and only claim a rightward edge swipe.
+  phoneScreen.addEventListener("touchstart", (event) => {
+    if (event.touches.length !== 1) { start = null; return; }
+    const point = event.touches[0];
+    startAtEdge(point.clientX, point.clientY, event.target);
+  }, { passive: true });
+
+  phoneScreen.addEventListener("touchmove", (event) => {
+    if (start === null || event.touches.length !== 1) return;
+    const point = event.touches[0];
+    const dx = point.clientX - start.x;
+    const dy = point.clientY - start.y;
+    if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+      start = null;
+    } else if (dx > 12 && dx > Math.abs(dy) * 1.5 && event.cancelable) {
+      event.preventDefault();
+    }
+  }, { passive: false });
+
+  phoneScreen.addEventListener("touchend", (event) => {
+    const point = event.changedTouches[0];
+    if (point) finishSwipe(point.clientX, point.clientY);
+  });
+  phoneScreen.addEventListener("touchcancel", () => { start = null; });
+
+  // Desktop mouse: drag horizontally from the same left edge.
+  phoneScreen.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button === 0) {
+      startAtEdge(event.clientX, event.clientY, event.target);
+    }
+  });
+  window.addEventListener("pointerup", (event) => {
+    if (event.pointerType === "mouse") finishSwipe(event.clientX, event.clientY);
+  });
+  window.addEventListener("pointercancel", () => { start = null; });
+
+  // Trackpads: a deliberate rightward horizontal gesture, not ordinary scrolling.
+  phoneScreen.addEventListener("wheel", (event) => {
+    if (!inApp() || isControl(event.target) || event.ctrlKey ||
+        event.deltaX >= 0 || Math.abs(event.deltaX) < Math.abs(event.deltaY) * 1.5) return;
+    if (event.cancelable) event.preventDefault();
+    const now = Date.now();
+    if (now - lastWheelTime > 250) wheelDistance = 0;
+    lastWheelTime = now;
+    wheelDistance += Math.abs(event.deltaX) * (event.deltaMode === 1 ? 16 : 1);
+    if (wheelDistance >= swipeDistance) {
+      wheelDistance = 0;
+      goHome();
+    }
+  }, { passive: false });
+}
+
+setupSwipeHome();
