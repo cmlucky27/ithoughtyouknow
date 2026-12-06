@@ -48,7 +48,7 @@
         <section class="screen app-screen" id="memo-july">
           <header class="app-header">
             <a class="back-link" href="#recordings">All Recordings</a>
-            <h2 class="app-title">July 12</h2>
+            <h2 class="app-title">He Had My Back</h2>
             <p class="app-subtitle">Jul 12, 2024 · 4:38 PM · 0:35</p>
           </header>
           <div class="memo-body">
@@ -79,7 +79,7 @@
         <section class="screen app-screen" id="memo-unsent">
           <header class="app-header">
             <a class="back-link" href="#recordings">All Recordings</a>
-            <h2 class="app-title">Unsent</h2>
+            <h2 class="app-title">Things I Never Said</h2>
             <p class="app-subtitle">Aug 16, 2025 · 11:48 PM · 0:47</p>
           </header>
           <div class="memo-body">
@@ -112,20 +112,20 @@
           </div>
         </section>
 
-        <section class="screen app-screen" id="unsent-lock">
+        <section class="screen app-screen" id="july-lock">
           <header class="app-header">
             <a class="back-link" href="#recordings">All Recordings</a>
-            <h2 class="app-title">Unsent</h2>
+            <h2 class="app-title">He Had My Back</h2>
           </header>
           <div class="passcode-box">
-            <p class="passcode-hint">Hint: The day we fought.</p>
-            <label class="passcode-label" for="unsent-code">6-digit passcode</label>
-            <input class="passcode passcode-six" id="unsent-code" type="text" inputmode="numeric" maxlength="6" pattern="081625" placeholder="••••••" autocomplete="off" required>
+            <p class="passcode-hint">Hint: What sport were we playing when he had my back?</p>
+            <label class="passcode-label" for="july-code">One-word password</label>
+            <input class="passcode passcode-wide" id="july-code" type="password" maxlength="10" pattern="[Bb][Aa][Ss][Kk][Ee][Tt][Bb][Aa][Ll][Ll]" placeholder="One word" autocomplete="off" autocapitalize="none" spellcheck="false" required>
             <p class="passcode-error">Not the right code yet.</p>
-            <a class="unlock-link" href="#memo-unsent">Open recording</a>
+            <a class="unlock-link" href="#memo-july">Open recording</a>
             <details class="hint-more">
               <summary>Need a hint?</summary>
-              <p>“The day we fought” has a date on a hidden photo. Write it as six digits: MMDDYY.</p>
+              <p>Find Gui’s Instagram post about that day. Check the comments for the name of the sport. One English word, no spaces; not case-sensitive.</p>
             </details>
           </div>
         </section>
@@ -143,7 +143,27 @@
           </header>
           <ul class="memo-list">
   <li>
-    <a class="memo-card memo-locked" href="#unsent-lock">
+    <a class="memo-card memo-open" href="#memo-unsent">
+      <span class="memo-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>
+        </svg>
+      </span>
+      <span class="memo-info">
+        <strong class="memo-name">Things I Never Said</strong>
+        <span class="memo-date">Aug 16, 2025 · 11:48 PM</span>
+      </span>
+      <span class="memo-length">0:47</span>
+      <svg class="memo-wave" aria-hidden="true"><use href="#wave"/></svg>
+      <span class="memo-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 6.5l9 5.5-9 5.5z" fill="currentColor"/>
+        </svg>
+      </span>
+    </a>
+  </li>
+  <li>
+    <a class="memo-card memo-locked" href="#july-lock">
       <span class="memo-icon">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <rect x="5" y="10.5" width="14" height="10" rx="2.5"/>
@@ -152,10 +172,10 @@
         </svg>
       </span>
       <span class="memo-info">
-        <strong class="memo-name">Unsent</strong>
-        <span class="memo-date">Aug 16, 2025 · 11:48 PM</span>
+        <strong class="memo-name">He Had My Back</strong>
+        <span class="memo-date">Jul 12, 2024 · 4:38 PM</span>
       </span>
-      <span class="memo-length">0:47</span>
+      <span class="memo-length">0:35</span>
       <svg class="memo-wave" aria-hidden="true"><use href="#wave"/></svg>
       <span class="memo-btn">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -164,26 +184,6 @@
         </svg>
       </span>
       <span class="memo-note">Locked recording</span>
-    </a>
-  </li>
-  <li>
-    <a class="memo-card memo-open" href="#memo-july">
-      <span class="memo-icon">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>
-        </svg>
-      </span>
-      <span class="memo-info">
-        <strong class="memo-name">July 12</strong>
-        <span class="memo-date">Jul 12, 2024 · 4:38 PM</span>
-      </span>
-      <span class="memo-length">0:35</span>
-      <svg class="memo-wave" aria-hidden="true"><use href="#wave"/></svg>
-      <span class="memo-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M9 6.5l9 5.5-9 5.5z" fill="currentColor"/>
-        </svg>
-      </span>
     </a>
   </li>
 </ul>

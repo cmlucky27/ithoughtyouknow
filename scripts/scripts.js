@@ -9,8 +9,8 @@ function checkMilestone() {
     localStorage.setItem("instagram", "found");
   } else if (screen === "#player") {      
     localStorage.setItem("music", "found");
-  } else if (screen === "#memo-unsent") {  
-    localStorage.setItem("memos", "found");
+  } else if (screen === "#memo-july") {  
+    localStorage.setItem("memos", "july-found");
   } else if (screen === "#reset") {        
     const progress = ["messages", "photos", "instagram", "music", "memos", "introSeen"];
     progress.forEach((name) => {
@@ -34,7 +34,7 @@ function getProgress() {
   if (localStorage.getItem("music") === "found") {
     percent = percent + 10;
   }
-  if (localStorage.getItem("memos") === "found") {
+  if (localStorage.getItem("memos") === "july-found") {
     percent = percent + 20;
   }
 
@@ -70,7 +70,7 @@ function showDiscoveries() {
     if (item === null) {
       return;
     }
-    if (localStorage.getItem(name) === "found") {
+    if (localStorage.getItem(name) === (name === "memos" ? "july-found" : "found")) {
       item.classList.add("done");
       item.querySelector(".discover-status").textContent = "Found";
       count = count + 1;                            // 第 29 步加
@@ -289,8 +289,8 @@ function skipSolvedPasscodes() {
 
   // Voice Memos：上锁的那条录音，直接通向录音
   const lockedMemo = document.querySelector(".memo-locked");
-  if (lockedMemo !== null && localStorage.getItem("memos") === "found") {
-    lockedMemo.href = "#memo-unsent";
+  if (lockedMemo !== null && localStorage.getItem("memos") === "july-found") {
+    lockedMemo.href = "#memo-july";
   }
 
   // Instagram：打开 App 时，如果已经登录过，直接跳到首页
