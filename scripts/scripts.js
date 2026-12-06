@@ -1,21 +1,83 @@
 
-function checkMilestone() {
-  const screen = location.hash;   
-    if (screen === "#chat-gui") {          
+// ========== Sound Effects ==========
+
+const sounds = {
+  unlock: "audio/unlock.mp3",
+  recovery: "audio/recovery.mp3",
+  complete: "audio/complete.mp3",
+  send: "audio/send.mp3",
+  error: "audio/error.mp3",
+  typing: "audio/typing.mp3"
+};
+
+const gameSound = new Audio();
+let soundTimer;
+
+function stopGameSound() {
+  clearTimeout(soundTimer);
+  gameSound.pause();
+}
+
+function playSound(name) {
+  if (!soundEffectsEnabled()) {
+    return;
+  }
+
+  stopGameSound();
+
+  gameSound.src = sounds[name];
+  gameSound.volume = 0.4;
+
+  gameSound.play().then(() => {
+    if (name === "typing") {
+      soundTimer = setTimeout(() => {
+        gameSound.pause();
+      }, 150);
+    }
+  }).catch(() => {});
+}
+
+function checkMilestone(screen = location.hash, playEffect = false) {
+  const previousProgress = getProgress();
+
+  if (screen === "#chat-gui") {
     localStorage.setItem("messages", "found");
-  } else if (screen === "#hidden") {       
+
+  } else if (screen === "#hidden") {
     localStorage.setItem("photos", "found");
-  } else if (screen === "#feed") {        
+
+  } else if (screen === "#feed") {
     localStorage.setItem("instagram", "found");
-  } else if (screen === "#player") {      
+
+  } else if (screen === "#player") {
     localStorage.setItem("music", "found");
-  } else if (screen === "#memo-july") {  
+
+  } else if (screen === "#memo-july") {
     localStorage.setItem("memos", "july-found");
-  } else if (screen === "#reset") {        
-    const progress = ["messages", "photos", "instagram", "music", "memos", "introSeen"];
+
+  } else if (screen === "#reset") {
+    const progress = [
+      "messages",
+      "photos",
+      "instagram",
+      "music",
+      "memos",
+      "introSeen"
+    ];
+
     progress.forEach((name) => {
       localStorage.removeItem(name);
     });
+  }
+
+  const newProgress = getProgress();
+
+  if (playEffect && newProgress > previousProgress) {
+    if (newProgress === 100) {
+      playSound("complete");
+    } else {
+      playSound("recovery");
+    }
   }
 }
 
@@ -105,7 +167,7 @@ showDiscoveries();
 showUnlocked();                                     
 
 
-window.addEventListener("hashchange", checkMilestone);
+window.addEventListener("hashchange", () => checkMilestone());
 window.addEventListener("hashchange", showUnlocked);  
 
 checkMilestone();
@@ -219,6 +281,11 @@ function applySettings() {
   }
 }
 
+// System sound effects are independent of music and voice recordings.
+function soundEffectsEnabled() {
+  return localStorage.getItem("soundEffects") !== "off";
+}
+
 // 让 Settings 页面上的开关和按钮起作用（只有 index.html 有）
 function setupSettings() {
   const darkToggle = document.querySelector("#dark-toggle");
@@ -228,12 +295,16 @@ function setupSettings() {
   }
 
   const motionToggle = document.querySelector("#motion-toggle");
+  const soundEffectsToggle = document.querySelector("#sound-effects-toggle");
   const sizeOptions = document.querySelectorAll('input[name="text-size"]');
   const replayButton = document.querySelector("#replay-intro");
 
   // 1. 打开页面时，让开关显示成之前存的状态
   darkToggle.checked = localStorage.getItem("dark") === "on";
   motionToggle.checked = localStorage.getItem("motion") === "reduce";
+  if (soundEffectsToggle !== null) {
+    soundEffectsToggle.checked = soundEffectsEnabled();
+  }
 
   const savedSize = localStorage.getItem("textSize") || "default";
   sizeOptions.forEach((option) => {
@@ -259,6 +330,13 @@ function setupSettings() {
     }
     applySettings();
   });
+
+  // Save the sound effects preference for every game page.
+  if (soundEffectsToggle !== null) {
+    soundEffectsToggle.addEventListener("change", () => {
+      localStorage.setItem("soundEffects", soundEffectsToggle.checked ? "on" : "off");
+    });
+  }
 
   // 4. 字体大小：三个选项哪个被选中，就存哪个
   sizeOptions.forEach((option) => {
@@ -409,3 +487,86 @@ function setupSwipeHome() {
 }
 
 setupSwipeHome();
+
+function setupSoundEffects() {
+
+  // 手机解锁
+  const unlockButton = document.querySelector(".unlock-btn");
+
+  if (unlockButton !== null) {
+    unlockButton.addEventListener("click", () => {
+      playSound("unlock");
+    });
+  }
+
+  // 最终回复的打字音效
+const replyInput = document.querySelector("#reply-text");
+
+if (replyInput !== null) {
+  replyInput.addEventListener("input", () => {
+    playSound("typing");
+  });
+}
+
+  // 发送最终消息
+  const sendButton = document.querySelector(".send-link");
+
+  if (sendButton !== null) {
+    sendButton.addEventListener("click", () => {
+      playSound("send");
+    });
+  }
+
+  // 点击并恢复记忆
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+
+    if (link === null) return;
+
+    const destination = link.getAttribute("href");
+
+    const memoryScreens = [
+      "#chat-gui",
+      "#hidden",
+      "#feed",
+      "#player",
+      "#memo-july"
+    ];
+
+    if (memoryScreens.includes(destination)) {
+      checkMilestone(destination, true);
+    }
+  });
+
+  // 密码输入和错误音效
+  const passwordLengths = {
+    "hidden-code": 4,
+    "ig-password": 8,
+    "july-code": 10
+  };
+
+  document.querySelectorAll(".passcode").forEach((input) => {
+
+    input.addEventListener("input", () => {
+      const expectedLength = passwordLengths[input.id];
+
+      if (
+        input.value.length >= expectedLength &&
+        !input.checkValidity()
+      ) {
+        playSound("error");
+      } else {
+        playSound("typing");
+      }
+    });
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !input.checkValidity()) {
+        playSound("error");
+      }
+    });
+
+  });
+}
+
+setupSoundEffects();
