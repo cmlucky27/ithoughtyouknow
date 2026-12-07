@@ -170,9 +170,6 @@ showUnlocked();
 window.addEventListener("hashchange", () => checkMilestone());
 window.addEventListener("hashchange", showUnlocked);  
 
-checkMilestone();
-showProgress();
-showDiscoveries();
 
 function showRealTime() {
   const now = new Date();
@@ -366,11 +363,30 @@ function skipSolvedPasscodes() {
     albumRow.href = "#hidden";
   }
 
-  // Voice Memos：上锁的那条录音，直接通向录音
-  const lockedMemo = document.querySelector(".memo-locked");
-  if (lockedMemo !== null && localStorage.getItem("memos") === "july-found") {
-    lockedMemo.href = "#memo-july";
-  }
+ // Voice Memos：解锁后更新录音卡片
+const lockedMemo = document.querySelector(".memo-locked");
+
+if (lockedMemo !== null &&
+    localStorage.getItem("memos") === "july-found") {
+
+  lockedMemo.href = "#memo-july";
+
+  // 获取另一条已解锁录音的图标
+  const openMemo = document.querySelector(".memo-open");
+
+  // 替换锁定图标
+  lockedMemo.querySelector(".memo-icon").innerHTML =
+    openMemo.querySelector(".memo-icon").innerHTML;
+
+  lockedMemo.querySelector(".memo-btn").innerHTML =
+    openMemo.querySelector(".memo-btn").innerHTML;
+
+  // 移除锁定提示
+  lockedMemo.querySelector(".memo-note").remove();
+
+  // 将黄色锁定样式替换成绿色解锁样式
+  lockedMemo.classList.replace("memo-locked", "memo-open");
+}
 
   // Instagram：打开 App 时，如果已经登录过，直接跳到首页
   const login = document.querySelector("#ig-login");
@@ -499,23 +515,31 @@ function setupSoundEffects() {
     });
   }
 
-  // 最终回复的打字音效
+// 最终回复与发送按钮
 const replyInput = document.querySelector("#reply-text");
+const sendButton = document.querySelector(".send-link");
 
-if (replyInput !== null) {
+if (replyInput !== null && sendButton !== null) {
+
+  function updateSendButton() {
+    sendButton.disabled = replyInput.value.trim() === "";
+  }
+
+  updateSendButton();
+
   replyInput.addEventListener("input", () => {
+    updateSendButton();
     playSound("typing");
   });
+
+  sendButton.addEventListener("click", () => {
+    if (sendButton.disabled) return;
+
+    playSound("send");
+    location.hash = "after-reply";
+  });
+
 }
-
-  // 发送最终消息
-  const sendButton = document.querySelector(".send-link");
-
-  if (sendButton !== null) {
-    sendButton.addEventListener("click", () => {
-      playSound("send");
-    });
-  }
 
   // 点击并恢复记忆
   document.addEventListener("click", (event) => {

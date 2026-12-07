@@ -582,14 +582,6 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
-.passcode-error {
-  display: none;
-}
-
-.unlock-link {
-  display: block;
-}
-
 .passcode.has-error ~ .passcode-error {
   display: block;
 }
@@ -599,12 +591,14 @@ summary:focus-visible {
 }
 
 .passcode-error {
+  display: none;
   margin: 0;
   color: #C2564A;
   font-weight: 700;
 }
 
 .unlock-link {
+  display: block;
   padding: 12px 28px;
   border-radius: 999px;
   background-color: #A8DCC5;
@@ -734,16 +728,6 @@ a.song:hover {
   margin: 20px auto 0;
 }
 
-.play-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background-color: #F4B5AD;
-}
-
 .passcode-wide {
   width: 100%;
   font-size: 1rem;
@@ -831,9 +815,6 @@ a.song:hover {
   color: #5E6E85;
 }
 
-.passcode-six {
-  width: 13rem;
-}
 
 .memo-body {
   flex-grow: 1;
@@ -1041,17 +1022,16 @@ a.song:hover {
 }
 
 .send-link {
-  display: none;
+  display: block;
+  flex-shrink: 0;
+  border: none;
   padding: 10px 16px;
   border-radius: 999px;
   background-color: #A8DCC5;
   color: #29364A;
+  font: inherit;
   font-weight: 800;
-  text-decoration: none;
-}
-
-.composer-input:valid ~ .send-link {
-  display: block;
+  cursor: pointer;
 }
 
 .about-body {
@@ -1148,9 +1128,8 @@ a.song:hover {
 
 /* 特殊剧情、回忆文字：Fraunces 斜体 400 */
 .last-line,
-.ending-title,
-.game-name,
-.the-end {
+.ending-title
+ {
   font-family: "Fraunces", Georgia, serif;
   font-style: italic;
   font-weight: 400;
@@ -1158,22 +1137,6 @@ a.song:hover {
 
 .last-line {
   font-size: 1.125rem;       /* 18px */
-}
-
-.game-name {
-  margin: 6px 0 0;
-  font-size: 1.375rem;
-  color: #3F6E9A;
-}
-
-.the-end {
-  font-size: 3rem;
-}
-
-.game-name {
-  margin: 6px 0 0;
-  font-size: 1.375rem;
-  color: #3F6E9A;
 }
 
 /* 磨砂玻璃小组件（只改主屏） */
@@ -1312,10 +1275,6 @@ a.song:hover {
   font-size: 0.9375rem;
   font-weight: 700;
   pointer-events: none;
-}
-
-.status-light {
-  color: #ffffff;
 }
 
 .status-icons {
@@ -1763,10 +1722,6 @@ a.song:hover {
   color: #354832;
 }
 
-.discover-body .reset-link {
-  color: #5F7A5A;
-}
-
 /* 对话列表：一条一张圆角卡片 */
 .messages-page .thread-list {
   display: flex;
@@ -1905,8 +1860,7 @@ a.song:hover {
   box-shadow: 0 6px 14px rgba(64, 86, 64, 0.15);
 }
 
-.about-page .about-section a,
-.about-page .game-name {
+.about-page .about-section a {
   color: #5F7A5A;
 }
 
@@ -2233,6 +2187,12 @@ a.song:hover {
 .ending-page .send-link {
   background-color: #A3B98B;
   color: #354832;
+}
+
+.ending-page .send-link:disabled {
+  background-color: #DEDDD7;
+  color: #777B73;
+  cursor: not-allowed;
 }
 
 .intro {
