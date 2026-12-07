@@ -111,6 +111,33 @@
 
             </nav>
 
+            <!-- 项目文档：放在主屏底部 -->
+            <footer class="project-footer" aria-label="Project documentation">
+              <p class="project-title">Project Documents</p>
+              <nav class="dock" aria-label="Download project documents">
+                <a class="app" href="docs/project-proposal.pdf" download>
+                  <img src="images/icon-proposal.webp" alt="" width="48" height="48">
+                  <span class="app-name">Proposal</span>
+                </a>
+                <a class="app" href="docs/wireframe.pdf" download>
+                  <img src="images/icon-wireframe.webp" alt="" width="48" height="48">
+                  <span class="app-name">Wireframe</span>
+                </a>
+                <a class="app" href="docs/design-documentation.pdf" download>
+                  <img src="images/icon-design.webp" alt="" width="48" height="48">
+                  <span class="app-name">Design</span>
+                </a>
+                <a class="app" href="docs/prototype-documentation.pdf" download>
+                  <img src="images/icon-prototype.webp" alt="" width="48" height="48">
+                  <span class="app-name">Prototype</span>
+                </a>
+                <a class="app" href="docs/ux-report.pdf" download>
+                  <img src="images/icon-ux-report.webp" alt="" width="48" height="48">
+                  <span class="app-name">UX Report</span>
+                </a>
+              </nav>
+            </footer>
+
           </section>   <!-- ← 主屏在这里结束，这一行千万不能删 -->
          
                <!-- 设置页面 -->
@@ -162,6 +189,23 @@
                 <span class="settings-arrow">›</span>
               </button>
             </div>
+
+            <footer class="settings-documents">
+              <p class="settings-label">Project</p>
+              <details class="settings-group project-documents">
+                <summary class="settings-row">
+                  <span>Project Documentation</span>
+                  <span class="settings-arrow" aria-hidden="true">›</span>
+                </summary>
+                <nav aria-label="Project documentation">
+                  <a class="settings-row" href="docs/project-proposal.pdf" download>Project Proposal <span class="settings-arrow">↗</span></a>
+                  <a class="settings-row" href="docs/wireframe.pdf" download>Wireframe <span class="settings-arrow">↗</span></a>
+                  <a class="settings-row" href="docs/design-documentation.pdf" download>Design Documentation <span class="settings-arrow">↗</span></a>
+                  <a class="settings-row" href="docs/prototype-documentation.pdf" download>Working Prototype <span class="settings-arrow">↗</span></a>
+                  <a class="settings-row" href="docs/ux-report.pdf" download>UX Report <span class="settings-arrow">↗</span></a>
+                </nav>
+              </details>
+            </footer>
 
           </div>
         </section>

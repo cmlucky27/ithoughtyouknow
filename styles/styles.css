@@ -184,8 +184,8 @@ summary:focus-visible {
 
 .home-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: minmax(84px, auto) minmax(84px, auto) 92px 76px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(84px, auto) minmax(84px, auto) minmax(76px, auto) minmax(76px, auto);
   gap: 12px;
 }
 
@@ -203,6 +203,21 @@ summary:focus-visible {
   text-align: center;
   white-space: nowrap;
   align-self: end;
+}
+
+/* 主屏四列等宽，长名称可以自然换行 */
+#home .home-grid .app {
+  min-width: 0;
+  width: 100%;
+  align-self: start;
+  white-space: normal;
+}
+
+#home .home-grid .app-name {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .app img {
@@ -2689,5 +2704,123 @@ html.reduce-motion *::after {
 
  .app-screen {
     height: 100dvh;   
+  }
+}
+
+/* Project documentation at the bottom of Settings */
+.project-documents summary {
+  list-style: none;
+}
+.project-documents summary::-webkit-details-marker {
+  display: none;
+}
+.project-documents[open] summary .settings-arrow {
+  transform: rotate(90deg);
+}
+.project-documents nav {
+  border-top: 1px solid #EADFC8;
+}
+.project-documents nav .settings-row {
+  text-decoration: none;
+}
+.project-documents nav .settings-row:hover {
+  background: #F1EEE3;
+}
+
+/* ========== 主屏底部的项目文档 ========== */
+
+.project-footer {
+  margin-top: auto;
+}
+
+.project-footer .dock {
+  gap: 4px;
+  margin-top: 0;
+  padding: 10px 6px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 252, 245, 0.72);
+}
+
+#home .project-footer .app {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.65rem;
+}
+
+.project-footer .app img {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+}
+
+
+
+@media (max-width: 360px) {
+  #home .project-footer .app {
+    font-size: 0.58rem;
+  }
+
+  .project-footer .app img {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-height: 650px) {
+  #home {
+    padding-bottom: 10px;
+  }
+
+  .project-footer {
+    margin-top: 10px;
+  }
+}
+
+
+/* 底栏标题 */
+.project-title {
+  margin: 0 0 4px;
+  color: #354832;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* 桌面壁纸与外部模糊背景保持相同的位置和比例 */
+@media (min-width: 481px) {
+  .stage::before {
+    background: url("../images/wallpaper-blur.webp") center calc(50% - 40px) / auto 900px no-repeat fixed;
+    opacity: 1;
+    mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent),
+                linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+    mask-size: 1525px 900px, 1525px 900px;
+    mask-position: center calc(50% - 40px);
+    mask-repeat: no-repeat;
+    mask-composite: intersect;
+  }
+
+  #home {
+    padding-bottom: 18px;
+    background-image: url("../images/wallpaper-camp.webp"),
+                      url("../images/wallpaper-camp.webp");
+    background-size: auto 900px, cover;
+    background-position: center calc(50% - 40px), center;
+    background-repeat: no-repeat, no-repeat;
+    background-attachment: fixed, fixed;
+  }
+}
+
+/* 手机端保留全屏壁纸，给文档栏留出空间 */
+@media (max-width: 480px) and (min-height: 700px) {
+  #home {
+    padding-bottom: 18px;
+    background-image: url("../images/wallpaper-camp.webp"),
+                      url("../images/wallpaper-camp.webp");
+    background-size: auto 100%, auto 100%;
+    background-position: center -35px, center bottom;
+    background-repeat: no-repeat, no-repeat;
+    background-attachment: scroll, scroll;
   }
 }
