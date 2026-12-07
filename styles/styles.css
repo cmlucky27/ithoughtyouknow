@@ -582,21 +582,20 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
-.passcode:valid {
-  border-color: #5FAE8C;
-}
-
-.passcode-error,
-.unlock-link {
+.passcode-error {
   display: none;
 }
 
-.passcode:invalid:not(:placeholder-shown) ~ .passcode-error {
+.unlock-link {
   display: block;
 }
 
-.passcode:valid ~ .unlock-link {
+.passcode.has-error ~ .passcode-error {
   display: block;
+}
+
+.passcode-box .passcode.has-error {
+  border-color: #C2564A;
 }
 
 .passcode-error {
@@ -2036,9 +2035,6 @@ a.song:hover {
   color: #354832;
 }
 
-.photos-page .passcode:valid {
-  border-color: #A3B98B;
-}
 
 .photos-page .unlock-link {
   background-color: #A3B98B;
@@ -2142,9 +2138,6 @@ a.song:hover {
   color: #354832;
 }
 
-.ig-page .passcode:valid {
-  border-color: #A3B98B;
-}
 
 .ig-page .unlock-link {
   background-color: #A3B98B;

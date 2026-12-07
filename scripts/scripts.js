@@ -523,6 +523,20 @@ if (replyInput !== null) {
 
     if (link === null) return;
 
+  if (link.classList.contains("unlock-link")) {
+  const input = link.closest(".passcode-box").querySelector(".passcode");
+
+  if (!input.checkValidity()) {
+    event.preventDefault();
+    input.classList.add("has-error");
+    playSound("error");
+    input.focus();
+    return;
+  }
+
+  input.classList.remove("has-error");
+}
+
     const destination = link.getAttribute("href");
 
     const memoryScreens = [
@@ -539,34 +553,25 @@ if (replyInput !== null) {
   });
 
   // 密码输入和错误音效
-  const passwordLengths = {
-    "hidden-code": 4,
-    "ig-password": 8,
-    "july-code": 10
-  };
+document.querySelectorAll(".passcode").forEach((input) => {
 
-  document.querySelectorAll(".passcode").forEach((input) => {
-
-    input.addEventListener("input", () => {
-      const expectedLength = passwordLengths[input.id];
-
-      if (
-        input.value.length >= expectedLength &&
-        !input.checkValidity()
-      ) {
-        playSound("error");
-      } else {
-        playSound("typing");
-      }
-    });
-
-    input.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" && !input.checkValidity()) {
-        playSound("error");
-      }
-    });
-
+  input.addEventListener("input", () => {
+    input.classList.remove("has-error");
+    playSound("typing");
   });
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+
+      const button = input.closest(".passcode-box")
+        .querySelector(".unlock-link");
+
+      button.click();
+    }
+  });
+
+});
 }
 
 setupSoundEffects();
